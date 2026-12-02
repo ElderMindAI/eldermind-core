@@ -48,40 +48,43 @@ def test_personal_year() -> None:
 
 def test_day_number() -> None:
     """Day Number is the reduced birth day, with master numbers preserved."""
-    assert compute_day_number(date(1993, 9, 1)) == 1
+    assert compute_day_number(date(2001, 9, 1)) == 1
     assert compute_day_number(date(1985, 6, 15)) == 6
     assert compute_day_number(date(1990, 11, 11)) == 11
     assert compute_day_number(date(1990, 1, 22)) == 22
 
 
-def test_name_based_numbers_marcin_jonatan_gojdka() -> None:
-    """Reference numerology for Marcin Jonatan Gojdka matches the report."""
-    name = "Marcin Jonatan Gojdka"
-    assert compute_expression_number(name) == 1
-    assert compute_soul_urge_number(name) == 7
-    assert compute_personality_number(name) == 3
+def test_name_based_numbers_placeholder() -> None:
+    """Pythagorean name numbers for a placeholder name (Y counts as a vowel)."""
+    # J1 A1 N5 + A1 D4 A1 M4 + T2 E5 S1 T2 O6 W5 Y7 = 45 -> 9
+    # vowels A A A E O Y = 1+1+1+5+6+7 = 21 -> 3; consonants 24 -> 6
+    name = "Jan Adam Testowy"
+    assert compute_expression_number(name) == 9
+    assert compute_soul_urge_number(name) == 3
+    assert compute_personality_number(name) == 6
 
 
 def test_maturity_number() -> None:
     """Maturity Number reduces the sum of Life Path and Expression Number."""
-    # Marcin Jonatan Gojdka: Life Path 5 + Expression 1 = 6
-    assert compute_maturity_number(5, 1) == 6
+    # Life Path 8 (1985-06-15) + Expression 9 = 17 -> 8
+    assert compute_maturity_number(8, 9) == 8
 
 
 def test_compute_numerology_full_profile() -> None:
     """compute_numerology returns all expected fields with correct values."""
     result = compute_numerology(
-        birth_date=date(1993, 9, 1),
+        birth_date=date(1985, 6, 15),
         current_date=date(2026, 7, 23),
-        full_name="Marcin Jonatan Gojdka",
+        full_name="Jan Adam Testowy",
     )
-    assert result["life_path"] == 5
-    assert result["personal_year"] == 11
-    assert result["expression_number"] == 1
-    assert result["soul_urge_number"] == 7
-    assert result["personality_number"] == 3
-    assert result["maturity_number"] == 6
-    assert result["day_number"] == 1
+    assert result["life_path"] == 8
+    # 15 + 6 + 2026 = 2047 -> 13 -> 4
+    assert result["personal_year"] == 4
+    assert result["expression_number"] == 9
+    assert result["soul_urge_number"] == 3
+    assert result["personality_number"] == 6
+    assert result["maturity_number"] == 8
+    assert result["day_number"] == 6
 
 
 def test_polish_diacritics_flattened() -> None:
@@ -122,21 +125,21 @@ def test_draconic_structure() -> None:
         ]
 
 
-def test_draconic_marcin_sun_in_capricorn() -> None:
-    """Marcin's Draconic Sun must fall in Capricorn."""
+def test_draconic_reference_sun_in_taurus() -> None:
+    """Reference subject (1985-06-15 14:30 Warsaw): Draconic Sun falls in Taurus."""
     jd_ut, _ = compute_julian_day_ut(
-        date(1993, 9, 1), time(10, 25), "Europe/Warsaw"
+        date(1985, 6, 15), time(14, 30), "Europe/Warsaw"
     )
     draconic = compute_draconic_chart(jd_ut)
     sun = next(p for p in draconic["planets"] if p["name"] == "Sun")
-    assert sun["sign"] == "Capricorn"
+    assert sun["sign"] == "Taurus"
 
 
-def test_bazi_marcin_year_rooster_day_master_yin_wood() -> None:
-    """Marcin's BaZi year animal must be Rooster and day master Yin Wood (Yi)."""
-    bazi = compute_bazi(date(1993, 9, 1), time(10, 25))
+def test_bazi_reference_year_ox_day_master_yin_wood() -> None:
+    """Reference subject: BaZi year animal Ox, day master Yin Wood (Yi)."""
+    bazi = compute_bazi(date(1985, 6, 15), time(14, 30))
 
-    assert bazi["year_pillar"]["branch"]["animal"] == "Rooster"
+    assert bazi["year_pillar"]["branch"]["animal"] == "Ox"
     assert bazi["day_master"]["english"] == "Yi"
     assert bazi["day_master"]["polarity"] == "Yin"
     assert bazi["day_master"]["element"] == "Wood"
