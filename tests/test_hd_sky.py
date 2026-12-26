@@ -197,6 +197,19 @@ def test_other_bodies_at_random_moments(body: str, minutes: int) -> None:
         assert_window_holds(body, moment, timedelta(minutes=minutes))
 
 
+def test_the_flag_of_the_node_is_its_real_direction() -> None:
+    """The node trembles, so a flag taken over two seconds is noise; over an hour it is not."""
+    rng = random.Random("hd-6 node")
+    checked = 0
+    for _ in range(150):
+        moment = utc(1950, 1, 1) + rng.randrange(80 * 365 * 1440) * MINUTE
+        before, after = (swe.calc_ut(jd_of(moment + k * 30 * MINUTE), swe.TRUE_NODE, 0)[0][0] for k in (-1, 1))
+        travelled = (after - before + 180.0) % 360.0 - 180.0
+        if abs(travelled) > 1e-4:
+            assert hd_body("NorthNode", moment)["retrograde"] == (travelled < 0), moment
+            checked += 1
+    assert checked > 130
+
 # --- edges of the wheel --------------------------------------------------------
 
 

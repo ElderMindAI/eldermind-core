@@ -99,6 +99,7 @@ class _Track:
         self.planet_id = planet_id
         self.motion = _MOTION[planet_id]
         self._longitudes: dict[int, float] = {}
+        self._speeds: dict[int, float] = {}
 
     def longitude(self, minute: int) -> float:
         found = self._longitudes.get(minute)
@@ -107,6 +108,22 @@ class _Track:
             result, _ = swe.calc_ut(jd, self.planet_id, 0)
             found = self._longitudes[minute] = float(result[0]) % 360.0
         return found
+
+    def speed(self, minute: int) -> float:
+        """Degrees a day, from the ephemeris itself; below zero in retrograde motion.
+
+        A chart takes the difference of two places two seconds apart. For the
+        planets that gives the same direction, but the true node trembles by more
+        than it travels in that time, so there every third flag would be wrong.
+        """
+        found = self._speeds.get(minute)
+        if found is None:
+            jd = _utc_to_julian_day_ut(_moment(minute))
+            found = self._speeds[minute] = float(swe.calc_ut(jd, self.planet_id, swe.FLG_SPEED)[0][3])
+        return found
+
+    def retrograde(self, minute: int) -> bool:
+        return self.speed(minute) < 0.0
 
     def gate_line(self, minute: int, offset: float = 0.0) -> tuple[int, int]:
         # Rounded like `compute_planet_position`, so a boundary falls in the
@@ -189,7 +206,7 @@ def _body(name: str, minute: int, track: _Track, edges: tuple[int, int, int]) ->
         "longitude": round((position["longitude"] + offset) % 360.0, 6),
         "gate": gate,
         "line": line,
-        "retrograde": position["is_retrograde"],
+        "retrograde": track.retrograde(minute),
         "gate_from": _stamp(gate_from),
         "gate_until": _stamp(gate_until),
         "next_gate": track.gate_line(gate_until, offset)[0],
