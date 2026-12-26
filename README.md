@@ -17,6 +17,7 @@ własność sprawia, że wyniki da się cache'ować i objąć kontraktem publicz
 | `services/vedic_dasha.py` | Vimshottari Dasha (maha + antar), Avakahada Chakra |
 | `services/sade_sati.py` | Sade Sati — trzy fazy od pierwszego wejścia Saturna, każdy pobyt w znaku z powrotami ruchem wstecznym (`segments`), ostateczny koniec (`final_end_date`), wszystkie okna życia (`cycles`) |
 | `services/human_design.py` | Typ, strategia, autorytet, profil, definicja, kanały, centra, krzyż inkarnacyjny, mosty definicji podzielonej, kanały domykane przez tranzyty. Moment Design metodą Newtona-Raphsona (dokładne 88° Słońca) |
+| `services/hd_sky.py` | Niebo Human Design w podanej chwili: 13 ciał, brama i linia, ruch wsteczny, wejście i wyjście co do minuty (UTC), następna brama i linia, najbliższa zmiana na całym niebie |
 | `services/gene_keys.py` | Profil hologenetyczny: sekwencje Activation, Venus, Pearl |
 | `services/matrix_destiny.py` | Matryca Losu: wierzchołki, linie, Personal Destiny 40, oś dekad |
 | `services/bazi.py` | Cztery Filary (rok i miesiąc od momentu Jie, Słońce na 315° + 30°k; dzień i godzina z cnlunar), Day Master, Dziesięciu Bogów, bilans elementów, Na Yin, Da Yun (z latami kalendarzowymi i filarem bieżącym) |
