@@ -40,7 +40,9 @@ from eldermind_core.core.config import (
 )
 from eldermind_core.core.errors import HouseSystemUnavailableError
 from eldermind_core.ephe import chiron_available
-from eldermind_core.services.day_variants import _bisect, _Day, _stamp as _day_stamp, _warnings as _day_warnings
+from eldermind_core.services.day_variants import _bisect, _Day
+from eldermind_core.services.day_variants import _stamp as _day_stamp
+from eldermind_core.services.day_variants import _warnings as _day_warnings
 from eldermind_core.services.ephemeris import (
     ANGLE_NAMES,
     _aspect_between,

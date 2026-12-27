@@ -19,7 +19,7 @@ def install(source: str | None = None) -> str:
     if source is None and CHIRON_FILE.is_file() and _is_right(CHIRON_FILE.read_bytes()):
         return f"already there: {CHIRON_FILE}"
     if source is None:
-        with urllib.request.urlopen(CHIRON_URL, timeout=60) as response:  # noqa: S310 - constant https address
+        with urllib.request.urlopen(CHIRON_URL, timeout=60) as response:
             data = response.read()
     else:
         data = Path(source).read_bytes()
