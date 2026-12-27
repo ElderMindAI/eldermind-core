@@ -1686,6 +1686,57 @@
         "start_date": "2057-08-23"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 5,
+          "key": "sahasrara",
+          "sky": 11,
+          "sum": 16
+        },
+        {
+          "earth": 20,
+          "key": "ajna",
+          "sky": 5,
+          "sum": 7
+        },
+        {
+          "earth": 15,
+          "key": "vishuddha",
+          "sky": 21,
+          "sum": 9
+        },
+        {
+          "earth": 7,
+          "key": "anahata",
+          "sky": 4,
+          "sum": 11
+        },
+        {
+          "earth": 10,
+          "key": "manipura",
+          "sky": 10,
+          "sum": 20
+        },
+        {
+          "earth": 17,
+          "key": "svadhisthana",
+          "sky": 15,
+          "sum": 5
+        },
+        {
+          "earth": 7,
+          "key": "muladhara",
+          "sky": 5,
+          "sum": 12
+        }
+      ],
+      "total": {
+        "earth": 9,
+        "sky": 8,
+        "sum": 8
+      }
+    },
     "core": {
       "bottom": 5,
       "center": 10,
@@ -1711,6 +1762,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Wisielec",
+        "value": 12
+      },
+      "female": {
+        "name": "Koło Fortuny",
+        "value": 10
+      },
+      "male": {
+        "name": "Koło Fortuny",
+        "value": 10
+      },
+      "personal": {
+        "name": "Koło Fortuny",
+        "value": 10
+      },
+      "planetary": {
+        "name": "Hierofant",
+        "value": 5
+      },
+      "sky": {
+        "name": "Wieża",
+        "value": 16
+      },
+      "social": {
+        "name": "Sąd Ostateczny",
+        "value": 20
+      },
+      "spiritual": {
+        "name": "Cesarzowa",
+        "value": 3
+      }
     },
     "heart_points": {
       "left": 7,
@@ -1842,7 +1927,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [],
     "julian_day_ut": 2443835.80208333,
     "reference_date": "2026-07-31",

@@ -1732,6 +1732,57 @@
         "start_date": "2072-06-01"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 1,
+          "key": "sahasrara",
+          "sky": 9,
+          "sum": 10
+        },
+        {
+          "earth": 12,
+          "key": "ajna",
+          "sky": 10,
+          "sum": 22
+        },
+        {
+          "earth": 11,
+          "key": "vishuddha",
+          "sky": 19,
+          "sum": 3
+        },
+        {
+          "earth": 21,
+          "key": "anahata",
+          "sky": 11,
+          "sum": 5
+        },
+        {
+          "earth": 10,
+          "key": "manipura",
+          "sky": 10,
+          "sum": 20
+        },
+        {
+          "earth": 5,
+          "key": "svadhisthana",
+          "sky": 15,
+          "sum": 20
+        },
+        {
+          "earth": 22,
+          "key": "muladhara",
+          "sky": 5,
+          "sum": 9
+        }
+      ],
+      "total": {
+        "earth": 10,
+        "sky": 16,
+        "sum": 17
+      }
+    },
     "core": {
       "bottom": 5,
       "center": 10,
@@ -1757,6 +1808,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Hierofant",
+        "value": 5
+      },
+      "female": {
+        "name": "Koło Fortuny",
+        "value": 10
+      },
+      "male": {
+        "name": "Słońce",
+        "value": 19
+      },
+      "personal": {
+        "name": "Słońce",
+        "value": 19
+      },
+      "planetary": {
+        "name": "Umiar",
+        "value": 14
+      },
+      "sky": {
+        "name": "Umiar",
+        "value": 14
+      },
+      "social": {
+        "name": "Sprawiedliwość",
+        "value": 11
+      },
+      "spiritual": {
+        "name": "Cesarzowa",
+        "value": 3
+      }
     },
     "heart_points": {
       "left": 21,
@@ -1888,7 +1973,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [],
     "julian_day_ut": 2449232.02083333,
     "reference_date": "2026-07-31",

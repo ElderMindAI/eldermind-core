@@ -1723,6 +1723,57 @@
         "start_date": "2062-07-05"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 5,
+          "key": "sahasrara",
+          "sky": 10,
+          "sum": 15
+        },
+        {
+          "earth": 19,
+          "key": "ajna",
+          "sky": 11,
+          "sum": 3
+        },
+        {
+          "earth": 14,
+          "key": "vishuddha",
+          "sky": 19,
+          "sum": 6
+        },
+        {
+          "earth": 5,
+          "key": "anahata",
+          "sky": 10,
+          "sum": 15
+        },
+        {
+          "earth": 9,
+          "key": "manipura",
+          "sky": 9,
+          "sum": 18
+        },
+        {
+          "earth": 3,
+          "key": "svadhisthana",
+          "sky": 18,
+          "sum": 21
+        },
+        {
+          "earth": 21,
+          "key": "muladhara",
+          "sky": 9,
+          "sum": 3
+        }
+      ],
+      "total": {
+        "earth": 13,
+        "sky": 14,
+        "sum": 9
+      }
+    },
     "core": {
       "bottom": 9,
       "center": 9,
@@ -1748,6 +1799,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Siła",
+        "value": 8
+      },
+      "female": {
+        "name": "Księżyc",
+        "value": 18
+      },
+      "male": {
+        "name": "Księżyc",
+        "value": 18
+      },
+      "personal": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "planetary": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "sky": {
+        "name": "Słońce",
+        "value": 19
+      },
+      "social": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "spiritual": {
+        "name": "Księżyc",
+        "value": 18
+      }
     },
     "heart_points": {
       "left": 5,
@@ -1879,7 +1964,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [],
     "julian_day_ut": 2445612.37847222,
     "reference_date": "2026-07-31",

@@ -68,6 +68,10 @@ __version__ = "1.0.0"
 #: projection shows the draconic Sun and Moon at their real position in the
 #: sign, from `draconic_longitude`, truncated to hundredths ("Capricorn
 #: 29.67°"); it used to print the whole degree as "29.00°".
-ENGINE_VERSION = "1.1.0"
+#: 1.2.0 (2026-12-27): Matrix of Destiny — `destinies` (sky, earth, personal,
+#: male, female, social, spiritual, planetary) and the `chakras` table (seven
+#: rows and column totals); new function `compute_couple_matrix` for two
+#: people. No existing number moved.
+ENGINE_VERSION = "1.2.0"
 
 __all__ = ["ENGINE_VERSION", "__version__"]

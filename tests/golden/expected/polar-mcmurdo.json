@@ -1668,6 +1668,57 @@
         "start_date": "2069-09-21"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 21,
+          "key": "sahasrara",
+          "sky": 12,
+          "sum": 6
+        },
+        {
+          "earth": 11,
+          "key": "ajna",
+          "sky": 20,
+          "sum": 4
+        },
+        {
+          "earth": 8,
+          "key": "vishuddha",
+          "sky": 8,
+          "sum": 16
+        },
+        {
+          "earth": 22,
+          "key": "anahata",
+          "sky": 22,
+          "sum": 8
+        },
+        {
+          "earth": 14,
+          "key": "manipura",
+          "sky": 14,
+          "sum": 10
+        },
+        {
+          "earth": 6,
+          "key": "svadhisthana",
+          "sky": 21,
+          "sum": 9
+        },
+        {
+          "earth": 19,
+          "key": "muladhara",
+          "sky": 7,
+          "sum": 8
+        }
+      ],
+      "total": {
+        "earth": 2,
+        "sky": 5,
+        "sum": 7
+      }
+    },
     "core": {
       "bottom": 7,
       "center": 14,
@@ -1693,6 +1744,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Cesarz",
+        "value": 4
+      },
+      "female": {
+        "name": "Umiar",
+        "value": 14
+      },
+      "male": {
+        "name": "Umiar",
+        "value": 14
+      },
+      "personal": {
+        "name": "Hierofant",
+        "value": 5
+      },
+      "planetary": {
+        "name": "Rydwan",
+        "value": 7
+      },
+      "sky": {
+        "name": "Słońce",
+        "value": 19
+      },
+      "social": {
+        "name": "Koło Fortuny",
+        "value": 10
+      },
+      "spiritual": {
+        "name": "Diabeł",
+        "value": 15
+      }
     },
     "heart_points": {
       "left": 22,
@@ -1824,7 +1909,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [
       {
         "code": "HOUSE_SYSTEM_UNAVAILABLE",

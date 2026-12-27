@@ -1683,6 +1683,57 @@
         "start_date": "2072-06-26"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 8,
+          "key": "sahasrara",
+          "sky": 9,
+          "sum": 17
+        },
+        {
+          "earth": 22,
+          "key": "ajna",
+          "sky": 6,
+          "sum": 10
+        },
+        {
+          "earth": 14,
+          "key": "vishuddha",
+          "sky": 15,
+          "sum": 11
+        },
+        {
+          "earth": 20,
+          "key": "anahata",
+          "sky": 21,
+          "sum": 5
+        },
+        {
+          "earth": 6,
+          "key": "manipura",
+          "sky": 6,
+          "sum": 12
+        },
+        {
+          "earth": 10,
+          "key": "svadhisthana",
+          "sky": 18,
+          "sum": 10
+        },
+        {
+          "earth": 22,
+          "key": "muladhara",
+          "sky": 12,
+          "sum": 7
+        }
+      ],
+      "total": {
+        "earth": 3,
+        "sky": 15,
+        "sum": 9
+      }
+    },
     "core": {
       "bottom": 12,
       "center": 6,
@@ -1708,6 +1759,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Cesarzowa",
+        "value": 3
+      },
+      "female": {
+        "name": "Kochankowie",
+        "value": 6
+      },
+      "male": {
+        "name": "Kochankowie",
+        "value": 6
+      },
+      "personal": {
+        "name": "Kochankowie",
+        "value": 6
+      },
+      "planetary": {
+        "name": "Cesarzowa",
+        "value": 3
+      },
+      "sky": {
+        "name": "Świat",
+        "value": 21
+      },
+      "social": {
+        "name": "Wisielec",
+        "value": 12
+      },
+      "spiritual": {
+        "name": "Księżyc",
+        "value": 18
+      }
     },
     "heart_points": {
       "left": 20,
@@ -1839,7 +1924,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [],
     "julian_day_ut": 2449256.52083333,
     "reference_date": "2026-07-31",

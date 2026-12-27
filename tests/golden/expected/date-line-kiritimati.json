@@ -1797,6 +1797,57 @@
         "start_date": "2073-10-01"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 1,
+          "key": "sahasrara",
+          "sky": 1,
+          "sum": 2
+        },
+        {
+          "earth": 18,
+          "key": "ajna",
+          "sky": 18,
+          "sum": 9
+        },
+        {
+          "earth": 17,
+          "key": "vishuddha",
+          "sky": 17,
+          "sum": 7
+        },
+        {
+          "earth": 6,
+          "key": "anahata",
+          "sky": 6,
+          "sum": 12
+        },
+        {
+          "earth": 16,
+          "key": "manipura",
+          "sky": 16,
+          "sum": 5
+        },
+        {
+          "earth": 22,
+          "key": "svadhisthana",
+          "sky": 6,
+          "sum": 10
+        },
+        {
+          "earth": 6,
+          "key": "muladhara",
+          "sky": 8,
+          "sum": 14
+        }
+      ],
+      "total": {
+        "earth": 14,
+        "sky": 9,
+        "sum": 14
+      }
+    },
     "core": {
       "bottom": 8,
       "center": 16,
@@ -1822,6 +1873,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Rydwan",
+        "value": 7
+      },
+      "female": {
+        "name": "Wieża",
+        "value": 16
+      },
+      "male": {
+        "name": "Wieża",
+        "value": 16
+      },
+      "personal": {
+        "name": "Wieża",
+        "value": 16
+      },
+      "planetary": {
+        "name": "Siła",
+        "value": 8
+      },
+      "sky": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "social": {
+        "name": "Hierofant",
+        "value": 5
+      },
+      "spiritual": {
+        "name": "Świat",
+        "value": 21
+      }
     },
     "heart_points": {
       "left": 6,
@@ -1953,7 +2038,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [],
     "julian_day_ut": 2449717.91736111,
     "reference_date": "2026-07-31",

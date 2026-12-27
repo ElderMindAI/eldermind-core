@@ -1696,6 +1696,57 @@
         "start_date": "2066-12-15"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 15,
+          "key": "sahasrara",
+          "sky": 3,
+          "sum": 18
+        },
+        {
+          "earth": 10,
+          "key": "ajna",
+          "sky": 13,
+          "sum": 5
+        },
+        {
+          "earth": 22,
+          "key": "vishuddha",
+          "sky": 10,
+          "sum": 5
+        },
+        {
+          "earth": 11,
+          "key": "anahata",
+          "sky": 17,
+          "sum": 10
+        },
+        {
+          "earth": 7,
+          "key": "manipura",
+          "sky": 7,
+          "sum": 14
+        },
+        {
+          "earth": 15,
+          "key": "svadhisthana",
+          "sky": 15,
+          "sum": 3
+        },
+        {
+          "earth": 8,
+          "key": "muladhara",
+          "sky": 8,
+          "sum": 16
+        }
+      ],
+      "total": {
+        "earth": 16,
+        "sky": 10,
+        "sum": 8
+      }
+    },
     "core": {
       "bottom": 8,
       "center": 7,
@@ -1721,6 +1772,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Hierofant",
+        "value": 5
+      },
+      "female": {
+        "name": "Wieża",
+        "value": 16
+      },
+      "male": {
+        "name": "Rydwan",
+        "value": 7
+      },
+      "personal": {
+        "name": "Wieża",
+        "value": 16
+      },
+      "planetary": {
+        "name": "Siła",
+        "value": 8
+      },
+      "sky": {
+        "name": "Sprawiedliwość",
+        "value": 11
+      },
+      "social": {
+        "name": "Hierofant",
+        "value": 5
+      },
+      "spiritual": {
+        "name": "Świat",
+        "value": 21
+      }
     },
     "heart_points": {
       "left": 11,
@@ -1852,7 +1937,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [],
     "julian_day_ut": 2447236.48958333,
     "reference_date": "2026-07-31",
