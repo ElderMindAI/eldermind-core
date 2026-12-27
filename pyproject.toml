@@ -38,7 +38,7 @@ dev = [
 include = ["eldermind_core*"]
 
 [tool.setuptools.package-data]
-eldermind_core = ["knowledge/*.json"]
+eldermind_core = ["knowledge/*.json", "ephe/*.se1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

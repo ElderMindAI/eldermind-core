@@ -24,3 +24,6 @@ htmlcov/
 .idea/
 Thumbs.db
 Desktop.ini
+
+# --- Plik efemeryd: cudza licencja, pobiera go `python -m eldermind_core.ephe` ---
+*.se1

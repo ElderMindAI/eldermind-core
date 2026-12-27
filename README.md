@@ -19,6 +19,7 @@ własność sprawia, że wyniki da się cache'ować i objąć kontraktem publicz
 | `services/human_design.py` | Typ, strategia, autorytet, profil, definicja, kanały, centra, krzyż inkarnacyjny, mosty definicji podzielonej, kanały domykane przez tranzyty. Moment Design metodą Newtona-Raphsona (dokładne 88° Słońca) |
 | `services/hd_sky.py` | Niebo Human Design w podanej chwili: 13 ciał, brama i linia, ruch wsteczny, wejście i wyjście co do minuty (UTC), następna brama i linia, najbliższa zmiana na całym niebie |
 | `services/hd_timeline.py` | Oś czasu tego samego nieba: wszystkie zmiany bramy i linii 13 ciał w podanym okresie, co do minuty; składanie i przycinanie gotowych miesięcy |
+| `services/western_chart.py` | Kosmogram dla kalkulatora: 14 ciał (z Lilith średnią i Chironem), osie i domy, aspekty także do ASC i MC, bilans żywiołów, warstwa drakoniczna; doba bez godziny (zakresy, godziny zmian znaku, Ascendent według godziny); niebo w podanej chwili z wejściami w znaki |
 | `services/gene_keys.py` | Profil hologenetyczny: sekwencje Activation, Venus, Pearl |
 | `services/matrix_destiny.py` | Matryca Losu: oktagram z punktami wewnętrznymi, linie, przeznaczenia, tabela czakr, pierścień wieku 0–80; matryca dla pary |
 | `services/bazi.py` | Cztery Filary (rok i miesiąc od momentu Jie, Słońce na 315° + 30°k; dzień i godzina z cnlunar), Day Master, Dziesięciu Bogów, bilans elementów, Na Yin, Da Yun (z latami kalendarzowymi i filarem bieżącym) |
@@ -42,6 +43,19 @@ pip install .             # zwykła instalacja
 `pyswisseph` na Windowsie wymaga kompilatora MSVC albo gotowego koła. Jeśli nie
 masz Build Tools, `uv pip install` załatwia sprawę bez nich — jego cache trzyma
 skompilowane koło.
+
+### Plik efemeryd dla Chirona
+
+Wszystkie ciała poza Chironem liczą się bez plików (teoria Moshiera wbudowana w
+bibliotekę). Chiron potrzebuje `seas_18.se1` (224 kB). Pliku nie ma w repozytorium,
+bo jest na licencji Swiss Ephemeris; pobiera go od autorów i sprawdza sumę SHA-256:
+
+```bash
+python -m eldermind_core.ephe
+```
+
+Bez pliku wszystko działa, tylko wykres nie ma Chirona. Dołożenie pliku nie zmienia
+żadnej innej liczby (`tests/test_ephe_file.py`).
 
 ## Testy
 
