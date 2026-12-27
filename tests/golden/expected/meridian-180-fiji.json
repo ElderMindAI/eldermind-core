@@ -1784,6 +1784,10 @@
         "start_date": "2054-02-10"
       }
     ],
+    "ancestral_center": {
+      "name": "Śmierć",
+      "value": 13
+    },
     "chakras": {
       "rows": [
         {
@@ -1944,14 +1948,14 @@
         "value": 10
       },
       "bottom_left": {
-        "in1": 6,
-        "in2": 4,
+        "in1": 8,
+        "in2": 6,
         "name": "Sąd Ostateczny",
         "value": 20
       },
       "bottom_right": {
-        "in1": 21,
-        "in2": 16,
+        "in1": 5,
+        "in2": 18,
         "name": "Hierofant",
         "value": 5
       },
@@ -1978,14 +1982,14 @@
         "value": 5
       },
       "top_left": {
-        "in1": 5,
-        "in2": 8,
+        "in1": 7,
+        "in2": 10,
         "name": "Diabeł",
         "value": 15
       },
       "top_right": {
-        "in1": 11,
-        "in2": 20,
+        "in1": 4,
+        "in2": 22,
         "name": "Pustelnik",
         "value": 9
       }
@@ -2025,7 +2029,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.1",
+    "engine_version": "1.4.2",
     "errors": [],
     "julian_day_ut": 2442542.13888889,
     "reference_date": "2026-07-31",

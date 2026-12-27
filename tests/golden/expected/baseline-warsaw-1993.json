@@ -1736,6 +1736,10 @@
         "start_date": "2072-06-01"
       }
     ],
+    "ancestral_center": {
+      "name": "Sprawiedliwość",
+      "value": 11
+    },
     "chakras": {
       "rows": [
         {
@@ -1896,14 +1900,14 @@
         "value": 5
       },
       "bottom_left": {
-        "in1": 22,
-        "in2": 16,
+        "in1": 5,
+        "in2": 17,
         "name": "Kochankowie",
         "value": 6
       },
       "bottom_right": {
-        "in1": 10,
-        "in2": 19,
+        "in1": 11,
+        "in2": 20,
         "name": "Pustelnik",
         "value": 9
       },
@@ -1930,14 +1934,14 @@
         "value": 9
       },
       "top_left": {
-        "in1": 3,
-        "in2": 20,
+        "in1": 4,
+        "in2": 21,
         "name": "Koło Fortuny",
         "value": 10
       },
       "top_right": {
-        "in1": 18,
-        "in2": 14,
+        "in1": 19,
+        "in2": 15,
         "name": "Cesarz",
         "value": 4
       }
@@ -1977,7 +1981,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.1",
+    "engine_version": "1.4.2",
     "errors": [],
     "julian_day_ut": 2449232.02083333,
     "reference_date": "2026-07-31",

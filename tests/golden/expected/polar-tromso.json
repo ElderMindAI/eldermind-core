@@ -1661,6 +1661,10 @@
         "start_date": "2059-03-21"
       }
     ],
+    "ancestral_center": {
+      "name": "Pustelnik",
+      "value": 9
+    },
     "chakras": {
       "rows": [
         {
@@ -1902,7 +1906,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.1",
+    "engine_version": "1.4.2",
     "errors": [
       {
         "code": "HOUSE_SYSTEM_UNAVAILABLE",

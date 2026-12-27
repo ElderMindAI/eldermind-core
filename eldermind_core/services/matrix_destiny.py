@@ -148,6 +148,7 @@ def compute_matrix_of_destiny(
         "personal_destiny_40_name": TAROT_ARCANA[personal_destiny_40],
         "timeline": _compute_age_timeline(octagram, birth_date, reference_date),
         "octagram": octagram,
+        "ancestral_center": _arcana(_compute_ancestral_center(octagram)),
         "heart_points": heart_points,
         "love_money": _compute_love_money(octagram),
         "destinies": _compute_destinies(octagram),
@@ -192,8 +193,14 @@ DEPRECATED_FIELDS: Final[dict[str, str]] = {
 # The standard chart: two squares turned 45° to each other. The straight
 # square is the old `core` (left = day, top = month, right = year, bottom =
 # their sum); each diagonal vertex is the sum of its two neighbours. On every
-# one of the 8 rays sit two inner points: `in2` = vertex + center (nearer the
-# middle), `in1` = vertex + in2 (next to the vertex).
+# one of the 8 rays sit two inner points: `in2` = vertex + the center of its
+# own square (nearer the middle), `in1` = vertex + in2 (next to the vertex).
+#
+# The two squares have separate centers. The straight one uses `center`; the
+# diagonal one uses the ancestral center, the sum of its four vertices. Up to
+# 1.4.1 the diagonal rays used `center` too. Both variants are in circulation;
+# since 1.4.2 this is the one of the method's author (checked on three dates
+# against matricaladini.site, 2026-12-27).
 
 #: Clockwise from the left vertex — also the order of the age ring, which
 #: starts at the left vertex at birth and reaches each next one 10 years on.
@@ -207,6 +214,9 @@ OCTAGRAM_ORDER: Final[tuple[str, ...]] = (
     "bottom",
     "bottom_left",
 )
+
+#: The vertices of the diagonal (ancestral) square.
+DIAGONAL_VERTICES: Final[tuple[str, ...]] = ("top_left", "top_right", "bottom_right", "bottom_left")
 
 _RING_STEP_MONTHS: Final[int] = 15  # 1.25 years
 _RING_POINTS_PER_SIDE: Final[int] = 8  # the vertex + 7 points before the next one
@@ -231,13 +241,19 @@ def _compute_octagram(core: dict[str, int]) -> dict:
         "bottom_left": r(core["bottom"] + core["left"]),
     }
     center = core["center"]
+    ancestral = r(sum(values[key] for key in DIAGONAL_VERTICES))
     octagram: dict = {}
     for key in OCTAGRAM_ORDER:
         vertex = values[key]
-        in2 = r(vertex + center)
+        in2 = r(vertex + (ancestral if key in DIAGONAL_VERTICES else center))
         octagram[key] = {**_arcana(vertex), "in1": r(vertex + in2), "in2": in2}
     octagram["center"] = _arcana(center)
     return octagram
+
+
+def _compute_ancestral_center(octagram: dict) -> int:
+    """The center of the diagonal square: its four vertices added up."""
+    return _reduce_to_matrix_range(sum(octagram[key]["value"] for key in DIAGONAL_VERTICES))
 
 
 def _compute_heart_points(octagram: dict) -> dict[str, int]:
@@ -346,7 +362,8 @@ def compute_couple_matrix(date_a: date, date_b: date) -> dict:
     Every point is the sum of the same point in the two personal charts, as in
     the calculator of the method's author. It is NOT a chart rebuilt from the
     summed corners: in about two pairs out of three that gives another center,
-    and inside a couple's chart `in2` need not equal vertex + center. Only the
+    and inside a couple's chart `in2` need not equal vertex + center, nor the
+    ancestral center the sum of the four diagonal vertices. Only the
     destinies are counted from the couple's own corners.
 
     There is no age ring: the two people reach each point on different dates.
@@ -378,6 +395,7 @@ def compute_couple_matrix(date_a: date, date_b: date) -> dict:
             "wealth": [right["value"], right["in2"], right["in1"]],
         },
         "octagram": octagram,
+        "ancestral_center": _arcana(r(first["ancestral_center"] + second["ancestral_center"])),
         "heart_points": heart_points,
         "love_money": {key: both("love_money", key) for key in first["love_money"]},
         "destinies": _compute_destinies(octagram),
@@ -392,6 +410,7 @@ def _personal_points(birth_date: date) -> dict:
     return {
         "core": core,
         "octagram": octagram,
+        "ancestral_center": _compute_ancestral_center(octagram),
         "heart_points": _compute_heart_points(octagram),
         "love_money": _compute_love_money(octagram),
     }

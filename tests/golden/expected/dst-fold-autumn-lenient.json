@@ -1687,6 +1687,10 @@
         "start_date": "2072-06-26"
       }
     ],
+    "ancestral_center": {
+      "name": "Wisielec",
+      "value": 12
+    },
     "chakras": {
       "rows": [
         {
@@ -1847,14 +1851,14 @@
         "value": 12
       },
       "bottom_left": {
-        "in1": 10,
-        "in2": 8,
+        "in1": 7,
+        "in2": 5,
         "name": "Sąd Ostateczny",
         "value": 20
       },
       "bottom_right": {
-        "in1": 20,
-        "in2": 13,
+        "in1": 8,
+        "in2": 19,
         "name": "Rydwan",
         "value": 7
       },
@@ -1881,14 +1885,14 @@
         "value": 9
       },
       "top_left": {
-        "in1": 22,
-        "in2": 5,
+        "in1": 10,
+        "in2": 11,
         "name": "Gwiazda",
         "value": 17
       },
       "top_right": {
-        "in1": 14,
-        "in2": 10,
+        "in1": 20,
+        "in2": 16,
         "name": "Cesarz",
         "value": 4
       }
@@ -1928,7 +1932,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.1",
+    "engine_version": "1.4.2",
     "errors": [],
     "julian_day_ut": 2449256.52083333,
     "reference_date": "2026-07-31",

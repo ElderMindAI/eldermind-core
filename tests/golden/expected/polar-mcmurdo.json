@@ -1681,6 +1681,10 @@
         "start_date": "2069-09-21"
       }
     ],
+    "ancestral_center": {
+      "name": "Koło Fortuny",
+      "value": 10
+    },
     "chakras": {
       "rows": [
         {
@@ -1841,14 +1845,14 @@
         "value": 7
       },
       "bottom_left": {
-        "in1": 16,
-        "in2": 6,
+        "in1": 3,
+        "in2": 20,
         "name": "Koło Fortuny",
         "value": 10
       },
       "bottom_right": {
-        "in1": 3,
-        "in2": 22,
+        "in1": 8,
+        "in2": 18,
         "name": "Siła",
         "value": 8
       },
@@ -1875,14 +1879,14 @@
         "value": 12
       },
       "top_left": {
-        "in1": 8,
-        "in2": 20,
+        "in1": 22,
+        "in2": 16,
         "name": "Kochankowie",
         "value": 6
       },
       "top_right": {
-        "in1": 22,
-        "in2": 18,
+        "in1": 18,
+        "in2": 14,
         "name": "Cesarz",
         "value": 4
       }
@@ -1922,7 +1926,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.1",
+    "engine_version": "1.4.2",
     "errors": [
       {
         "code": "HOUSE_SYSTEM_UNAVAILABLE",

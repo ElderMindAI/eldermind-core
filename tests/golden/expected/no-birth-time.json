@@ -1786,6 +1786,10 @@
         "start_date": "2078-10-01"
       }
     ],
+    "ancestral_center": {
+      "name": "Wieża",
+      "value": 16
+    },
     "chakras": {
       "rows": [
         {
@@ -1946,14 +1950,14 @@
         "value": 4
       },
       "bottom_left": {
-        "in1": 18,
-        "in2": 13,
+        "in1": 8,
+        "in2": 21,
         "name": "Hierofant",
         "value": 5
       },
       "bottom_right": {
-        "in1": 20,
-        "in2": 14,
+        "in1": 10,
+        "in2": 22,
         "name": "Kochankowie",
         "value": 6
       },
@@ -1980,14 +1984,14 @@
         "value": 1
       },
       "top_left": {
-        "in1": 12,
-        "in2": 10,
+        "in1": 20,
+        "in2": 18,
         "name": "Kapłanka",
         "value": 2
       },
       "top_right": {
-        "in1": 14,
-        "in2": 11,
+        "in1": 22,
+        "in2": 19,
         "name": "Cesarzowa",
         "value": 3
       }
@@ -2027,7 +2031,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.1",
+    "engine_version": "1.4.2",
     "errors": [],
     "julian_day_ut": 2451544.95833333,
     "reference_date": "2026-07-31",
