@@ -1696,6 +1696,10 @@
         "start_date": "2066-12-15"
       }
     ],
+    "ancestral_center": {
+      "name": "Hierofant",
+      "value": 5
+    },
     "chakras": {
       "rows": [
         {
@@ -1856,14 +1860,14 @@
         "value": 8
       },
       "bottom_left": {
-        "in1": 17,
-        "in2": 12,
+        "in1": 15,
+        "in2": 10,
         "name": "Hierofant",
         "value": 5
       },
       "bottom_right": {
-        "in1": 21,
-        "in2": 5,
+        "in1": 10,
+        "in2": 21,
         "name": "Wieża",
         "value": 16
       },
@@ -1890,14 +1894,14 @@
         "value": 3
       },
       "top_left": {
-        "in1": 7,
-        "in2": 7,
+        "in1": 5,
+        "in2": 5,
         "name": "Księżyc",
         "value": 18
       },
       "top_right": {
-        "in1": 11,
-        "in2": 18,
+        "in1": 9,
+        "in2": 16,
         "name": "Sprawiedliwość",
         "value": 11
       }
@@ -1937,7 +1941,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.0",
+    "engine_version": "1.3.0",
     "errors": [],
     "julian_day_ut": 2447236.48958333,
     "reference_date": "2026-07-31",

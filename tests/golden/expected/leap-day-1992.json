@@ -1618,6 +1618,10 @@
         "start_date": "2070-11-29"
       }
     ],
+    "ancestral_center": {
+      "name": "Koło Fortuny",
+      "value": 10
+    },
     "chakras": {
       "rows": [
         {
@@ -1778,14 +1782,14 @@
         "value": 7
       },
       "bottom_left": {
-        "in1": 5,
-        "in2": 5,
+        "in1": 10,
+        "in2": 10,
         "name": "Księżyc",
         "value": 18
       },
       "bottom_right": {
-        "in1": 7,
-        "in2": 15,
+        "in1": 3,
+        "in2": 20,
         "name": "Koło Fortuny",
         "value": 10
       },
@@ -1812,14 +1816,14 @@
         "value": 2
       },
       "top_left": {
-        "in1": 4,
-        "in2": 18,
+        "in1": 18,
+        "in2": 5,
         "name": "Śmierć",
         "value": 13
       },
       "top_right": {
-        "in1": 15,
-        "in2": 10,
+        "in1": 20,
+        "in2": 15,
         "name": "Hierofant",
         "value": 5
       }
@@ -1859,7 +1863,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.0",
+    "engine_version": "1.3.0",
     "errors": [],
     "julian_day_ut": 2448682.45763889,
     "reference_date": "2026-07-31",

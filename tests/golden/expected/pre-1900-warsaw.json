@@ -1624,6 +1624,10 @@
         "start_date": "1978-09-30"
       }
     ],
+    "ancestral_center": {
+      "name": "Koło Fortuny",
+      "value": 10
+    },
     "chakras": {
       "rows": [
         {
@@ -1768,14 +1772,14 @@
         "value": 7
       },
       "bottom_left": {
-        "in1": 9,
-        "in2": 16,
+        "in1": 5,
+        "in2": 21,
         "name": "Sprawiedliwość",
         "value": 11
       },
       "bottom_right": {
-        "in1": 10,
-        "in2": 21,
+        "in1": 6,
+        "in2": 8,
         "name": "Wieża",
         "value": 16
       },
@@ -1802,14 +1806,14 @@
         "value": 12
       },
       "top_left": {
-        "in1": 10,
-        "in2": 21,
+        "in1": 6,
+        "in2": 8,
         "name": "Wieża",
         "value": 16
       },
       "top_right": {
-        "in1": 11,
-        "in2": 8,
+        "in1": 7,
+        "in2": 4,
         "name": "Świat",
         "value": 21
       }
@@ -1849,7 +1853,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.0",
+    "engine_version": "1.3.0",
     "errors": [],
     "julian_day_ut": 2415019.69166667,
     "reference_date": "2026-07-31",

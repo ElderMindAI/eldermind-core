@@ -1666,6 +1666,10 @@
         "start_date": "2049-04-04"
       }
     ],
+    "ancestral_center": {
+      "name": "Cesarz",
+      "value": 4
+    },
     "chakras": {
       "rows": [
         {
@@ -1826,14 +1830,14 @@
         "value": 10
       },
       "bottom_left": {
-        "in1": 21,
-        "in2": 7,
+        "in1": 5,
+        "in2": 18,
         "name": "Umiar",
         "value": 14
       },
       "bottom_right": {
-        "in1": 11,
-        "in2": 20,
+        "in1": 22,
+        "in2": 13,
         "name": "Pustelnik",
         "value": 9
       },
@@ -1860,14 +1864,14 @@
         "value": 7
       },
       "top_left": {
-        "in1": 6,
-        "in2": 22,
+        "in1": 8,
+        "in2": 15,
         "name": "Sprawiedliwość",
         "value": 11
       },
       "top_right": {
-        "in1": 5,
-        "in2": 17,
+        "in1": 16,
+        "in2": 10,
         "name": "Kochankowie",
         "value": 6
       }
@@ -1907,7 +1911,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.0",
+    "engine_version": "1.3.0",
     "errors": [],
     "julian_day_ut": 2440771.96527778,
     "reference_date": "2026-07-31",

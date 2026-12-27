@@ -1637,6 +1637,10 @@
         "start_date": "2044-05-08"
       }
     ],
+    "ancestral_center": {
+      "name": "Śmierć",
+      "value": 13
+    },
     "chakras": {
       "rows": [
         {
@@ -1797,14 +1801,14 @@
         "value": 10
       },
       "bottom_left": {
-        "in1": 11,
-        "in2": 11,
+        "in1": 22,
+        "in2": 4,
         "name": "Księżyc",
         "value": 18
       },
       "bottom_right": {
-        "in1": 19,
-        "in2": 15,
+        "in1": 21,
+        "in2": 17,
         "name": "Cesarz",
         "value": 4
       },
@@ -1831,14 +1835,14 @@
         "value": 8
       },
       "top_left": {
-        "in1": 7,
-        "in2": 9,
+        "in1": 9,
+        "in2": 11,
         "name": "Wieża",
         "value": 16
       },
       "top_right": {
-        "in1": 6,
-        "in2": 22,
+        "in1": 17,
+        "in2": 6,
         "name": "Sprawiedliwość",
         "value": 11
       }
@@ -1878,7 +1882,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.0",
+    "engine_version": "1.3.0",
     "errors": [],
     "julian_day_ut": 2438980.81944444,
     "reference_date": "2026-07-31",

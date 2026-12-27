@@ -72,6 +72,13 @@ __version__ = "1.0.0"
 #: male, female, social, spiritual, planetary) and the `chakras` table (seven
 #: rows and column totals); new function `compute_couple_matrix` for two
 #: people. No existing number moved.
-ENGINE_VERSION = "1.2.0"
+#: 1.3.0 (2026-12-27): Matrix of Destiny — the inner points of the four
+#: diagonal rays (`octagram.top_left`, `top_right`, `bottom_right`,
+#: `bottom_left`: `in1` and `in2`) are counted from the ancestral center (the
+#: sum of the four diagonal vertices) instead of `center`, as the author of
+#: the method does. They move for 89.5% of birth dates. The ancestral center
+#: is a new field, `ancestral_center`. Vertices, straight rays, karmic tail,
+#: heart, love and money, destinies, chakras and the age ring are unchanged.
+ENGINE_VERSION = "1.3.0"
 
 __all__ = ["ENGINE_VERSION", "__version__"]

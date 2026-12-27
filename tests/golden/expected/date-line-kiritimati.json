@@ -1797,6 +1797,10 @@
         "start_date": "2073-10-01"
       }
     ],
+    "ancestral_center": {
+      "name": "Hierofant",
+      "value": 5
+    },
     "chakras": {
       "rows": [
         {
@@ -1957,14 +1961,14 @@
         "value": 8
       },
       "bottom_left": {
-        "in1": 16,
-        "in2": 7,
+        "in1": 5,
+        "in2": 14,
         "name": "Pustelnik",
         "value": 9
       },
       "bottom_right": {
-        "in1": 17,
-        "in2": 3,
+        "in1": 6,
+        "in2": 19,
         "name": "Umiar",
         "value": 14
       },
@@ -1991,14 +1995,14 @@
         "value": 1
       },
       "top_left": {
-        "in1": 20,
-        "in2": 18,
+        "in1": 9,
+        "in2": 7,
         "name": "Kapłanka",
         "value": 2
       },
       "top_right": {
-        "in1": 12,
-        "in2": 5,
+        "in1": 19,
+        "in2": 12,
         "name": "Rydwan",
         "value": 7
       }
@@ -2038,7 +2042,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.0",
+    "engine_version": "1.3.0",
     "errors": [],
     "julian_day_ut": 2449717.91736111,
     "reference_date": "2026-07-31",
