@@ -1657,6 +1657,57 @@
         "start_date": "2059-03-21"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 21,
+          "key": "sahasrara",
+          "sky": 6,
+          "sum": 9
+        },
+        {
+          "earth": 6,
+          "key": "ajna",
+          "sky": 21,
+          "sum": 9
+        },
+        {
+          "earth": 3,
+          "key": "vishuddha",
+          "sky": 15,
+          "sum": 18
+        },
+        {
+          "earth": 12,
+          "key": "anahata",
+          "sky": 6,
+          "sum": 18
+        },
+        {
+          "earth": 9,
+          "key": "manipura",
+          "sky": 9,
+          "sum": 18
+        },
+        {
+          "earth": 9,
+          "key": "svadhisthana",
+          "sky": 18,
+          "sum": 9
+        },
+        {
+          "earth": 18,
+          "key": "muladhara",
+          "sky": 9,
+          "sum": 9
+        }
+      ],
+      "total": {
+        "earth": 15,
+        "sky": 12,
+        "sum": 9
+      }
+    },
     "core": {
       "bottom": 9,
       "center": 9,
@@ -1682,6 +1733,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Wisielec",
+        "value": 12
+      },
+      "female": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "male": {
+        "name": "Księżyc",
+        "value": 18
+      },
+      "personal": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "planetary": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "sky": {
+        "name": "Diabeł",
+        "value": 15
+      },
+      "social": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "spiritual": {
+        "name": "Księżyc",
+        "value": 18
+      }
     },
     "heart_points": {
       "left": 12,
@@ -1813,7 +1898,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [
       {
         "code": "HOUSE_SYSTEM_UNAVAILABLE",

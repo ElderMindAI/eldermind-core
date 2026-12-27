@@ -20,7 +20,7 @@ własność sprawia, że wyniki da się cache'ować i objąć kontraktem publicz
 | `services/hd_sky.py` | Niebo Human Design w podanej chwili: 13 ciał, brama i linia, ruch wsteczny, wejście i wyjście co do minuty (UTC), następna brama i linia, najbliższa zmiana na całym niebie |
 | `services/hd_timeline.py` | Oś czasu tego samego nieba: wszystkie zmiany bramy i linii 13 ciał w podanym okresie, co do minuty; składanie i przycinanie gotowych miesięcy |
 | `services/gene_keys.py` | Profil hologenetyczny: sekwencje Activation, Venus, Pearl |
-| `services/matrix_destiny.py` | Matryca Losu: wierzchołki, linie, Personal Destiny 40, oś dekad |
+| `services/matrix_destiny.py` | Matryca Losu: oktagram z punktami wewnętrznymi, linie, przeznaczenia, tabela czakr, pierścień wieku 0–80; matryca dla pary |
 | `services/bazi.py` | Cztery Filary (rok i miesiąc od momentu Jie, Słońce na 315° + 30°k; dzień i godzina z cnlunar), Day Master, Dziesięciu Bogów, bilans elementów, Na Yin, Da Yun (z latami kalendarzowymi i filarem bieżącym) |
 | `services/numerology.py` | Numerologia pitagorejska (liczby mistrzowskie zachowane), długi karmiczne 13/14/16/19 i lekcje karmiczne |
 | `services/karmic_indicators.py` | Wskaźniki karmiczne dla panelu MT: długi i lekcje karmiczne, ogon karmiczny i wierzchołek B matrycy, znak węzłów księżycowych (prawdziwy węzeł, tropikalnie i Lahiri) |

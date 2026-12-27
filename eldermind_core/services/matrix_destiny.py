@@ -6,6 +6,7 @@ Zero is not a valid value in this system.
 """
 
 import calendar
+from collections.abc import Sequence
 from datetime import date
 from typing import Final
 
@@ -91,15 +92,9 @@ def compute_matrix_of_destiny(
         bottom (D) - Karmic tail / Weakness
         center (E) - Comfort zone / Core
     """
-    month = birth_date.month
-    day = birth_date.day
-    year = birth_date.year
-
-    top = _reduce_to_matrix_range(month)
-    left = _reduce_to_matrix_range(day)
-    right = _reduce_to_matrix_range(_sum_digits(year))
-    bottom = _reduce_to_matrix_range(top + left + right)
-    center = _reduce_to_matrix_range(top + left + right + bottom)
+    core = _compute_core(birth_date)
+    top, left, right = core["top"], core["left"], core["right"]
+    bottom, center = core["bottom"], core["center"]
 
     # Intermediate points between center and outer vertices.
     center_top = _reduce_to_matrix_range(center + top)
@@ -128,17 +123,8 @@ def compute_matrix_of_destiny(
     horizontal = _reduce_to_matrix_range(left + right)
     personal_destiny_40 = _reduce_to_matrix_range(diagonal + horizontal)
 
-    core = {
-        "top": top,
-        "left": left,
-        "right": right,
-        "bottom": bottom,
-        "center": center,
-    }
-
-    arcana_names = {key: TAROT_ARCANA[value] for key, value in core.items()}
-
     octagram = _compute_octagram(core)
+    heart_points = _compute_heart_points(octagram)
     ring = _compute_age_ring(octagram, birth_date)
     current, following, age_exact = _locate_on_ring(
         ring, birth_date, resolve_reference_date(reference_date)
@@ -146,7 +132,7 @@ def compute_matrix_of_destiny(
 
     return {
         "core": core,
-        "core_names": arcana_names,
+        "core_names": _core_names(core),
         "intermediate": {
             "center_top": center_top,
             "center_left": center_left,
@@ -162,14 +148,36 @@ def compute_matrix_of_destiny(
         "personal_destiny_40_name": TAROT_ARCANA[personal_destiny_40],
         "timeline": _compute_age_timeline(octagram, birth_date, reference_date),
         "octagram": octagram,
-        "heart_points": _compute_heart_points(octagram),
+        "heart_points": heart_points,
         "love_money": _compute_love_money(octagram),
+        "destinies": _compute_destinies(octagram),
+        "chakras": _compute_chakras(octagram, heart_points),
         "age_ring": ring,
         "age_exact": age_exact,
         "current_point": current,
         "next_point": following,
         "deprecated": dict(DEPRECATED_FIELDS),
     }
+
+
+def _compute_core(birth_date: date) -> dict[str, int]:
+    """The straight square (day, month, year, their sum) and the center."""
+    r = _reduce_to_matrix_range
+    top = r(birth_date.month)
+    left = r(birth_date.day)
+    right = r(_sum_digits(birth_date.year))
+    bottom = r(top + left + right)
+    return {
+        "top": top,
+        "left": left,
+        "right": right,
+        "bottom": bottom,
+        "center": r(top + left + right + bottom),
+    }
+
+
+def _core_names(core: dict[str, int]) -> dict[str, str]:
+    return {key: TAROT_ARCANA[value] for key, value in core.items()}
 
 
 #: Fields kept for compatibility, with what replaces them. Shipped in the
@@ -251,6 +259,142 @@ def _compute_love_money(octagram: dict) -> dict[str, int]:
     right = octagram["right"]["in2"]
     mid = r(bottom + right)
     return {"love": r(bottom + mid), "mid": mid, "money": r(right + mid)}
+
+
+# --- Destinies and chakras (engine 1.2.0) ---------------------------------
+#
+# Both read points that already exist; nothing here feeds back into the chart.
+# Checked on three dates against the calculator of the method's author
+# (matricaladini.site) and against four other public ones.
+
+
+def _compute_destinies(octagram: dict) -> dict[str, dict]:
+    """The eight destinies, each a sum of two vertices or of two destinies.
+
+    `personal` equals the older `personal_destiny_40`. `male` is the diagonal
+    of the father's line (top-left + bottom-right), `female` the mother's
+    (top-right + bottom-left).
+    """
+    r = _reduce_to_matrix_range
+    v = {key: octagram[key]["value"] for key in OCTAGRAM_ORDER}
+    sky = r(v["top"] + v["bottom"])
+    earth = r(v["left"] + v["right"])
+    personal = r(sky + earth)
+    male = r(v["top_left"] + v["bottom_right"])
+    female = r(v["top_right"] + v["bottom_left"])
+    social = r(male + female)
+    spiritual = r(personal + social)
+    return {
+        "sky": _arcana(sky),
+        "earth": _arcana(earth),
+        "personal": _arcana(personal),
+        "male": _arcana(male),
+        "female": _arcana(female),
+        "social": _arcana(social),
+        "spiritual": _arcana(spiritual),
+        "planetary": _arcana(r(social + spiritual)),
+    }
+
+
+#: Rows of the chakra table, crown first.
+CHAKRA_ORDER: Final[tuple[str, ...]] = (
+    "sahasrara",
+    "ajna",
+    "vishuddha",
+    "anahata",
+    "manipura",
+    "svadhisthana",
+    "muladhara",
+)
+
+
+def _compute_chakras(octagram: dict, heart_points: dict[str, int]) -> dict:
+    """Seven rows read down the vertical ray (`sky`) and along the horizontal (`earth`)."""
+    center = octagram["center"]["value"]
+    top, left = octagram["top"], octagram["left"]
+    bottom, right = octagram["bottom"], octagram["right"]
+    sky = (top["value"], top["in1"], top["in2"], heart_points["top"],
+           center, bottom["in2"], bottom["value"])
+    earth = (left["value"], left["in1"], left["in2"], heart_points["left"],
+             center, right["in2"], right["value"])
+    return _chakra_table(sky, earth)
+
+
+def _chakra_table(sky: Sequence[int], earth: Sequence[int]) -> dict:
+    """Rows with their `sum`; every `total` adds up its own column.
+
+    The third total is the sum of the `sum` column, as the author counts it.
+    Adding the first two totals instead can land on another arcana.
+    """
+    r = _reduce_to_matrix_range
+    sums = [r(a + b) for a, b in zip(sky, earth)]
+    return {
+        "rows": [
+            {"key": key, "sky": a, "earth": b, "sum": c}
+            for key, a, b, c in zip(CHAKRA_ORDER, sky, earth, sums)
+        ],
+        "total": {"sky": r(sum(sky)), "earth": r(sum(earth)), "sum": r(sum(sums))},
+    }
+
+
+# --- Two people (engine 1.2.0) --------------------------------------------
+
+
+def compute_couple_matrix(date_a: date, date_b: date) -> dict:
+    """The shared matrix of two people. Swapping the dates changes nothing.
+
+    Every point is the sum of the same point in the two personal charts, as in
+    the calculator of the method's author. It is NOT a chart rebuilt from the
+    summed corners: in about two pairs out of three that gives another center,
+    and inside a couple's chart `in2` need not equal vertex + center. Only the
+    destinies are counted from the couple's own corners.
+
+    There is no age ring: the two people reach each point on different dates.
+    """
+    r = _reduce_to_matrix_range
+    first, second = _personal_points(date_a), _personal_points(date_b)
+
+    def both(section: str, key: str) -> int:
+        return r(first[section][key] + second[section][key])
+
+    core = {key: both("core", key) for key in first["core"]}
+    octagram: dict = {}
+    for key in OCTAGRAM_ORDER:
+        a, b = first["octagram"][key], second["octagram"][key]
+        octagram[key] = {
+            **_arcana(r(a["value"] + b["value"])),
+            "in1": r(a["in1"] + b["in1"]),
+            "in2": r(a["in2"] + b["in2"]),
+        }
+    octagram["center"] = _arcana(core["center"])
+    heart_points = {key: both("heart_points", key) for key in first["heart_points"]}
+
+    bottom, right = octagram["bottom"], octagram["right"]
+    return {
+        "core": core,
+        "core_names": _core_names(core),
+        "lines": {
+            "karmic_tail": [bottom["value"], bottom["in2"], bottom["in1"]],
+            "wealth": [right["value"], right["in2"], right["in1"]],
+        },
+        "octagram": octagram,
+        "heart_points": heart_points,
+        "love_money": {key: both("love_money", key) for key in first["love_money"]},
+        "destinies": _compute_destinies(octagram),
+        "chakras": _compute_chakras(octagram, heart_points),
+    }
+
+
+def _personal_points(birth_date: date) -> dict:
+    """The points of one chart that a couple's matrix adds up."""
+    core = _compute_core(birth_date)
+    octagram = _compute_octagram(core)
+    return {
+        "core": core,
+        "octagram": octagram,
+        "heart_points": _compute_heart_points(octagram),
+        "love_money": _compute_love_money(octagram),
+    }
 
 
 def _side_points(a: int, b: int) -> list[int]:

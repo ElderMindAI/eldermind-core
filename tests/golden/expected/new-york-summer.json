@@ -1714,6 +1714,57 @@
         "start_date": "2084-04-04"
       }
     ],
+    "chakras": {
+      "rows": [
+        {
+          "earth": 4,
+          "key": "sahasrara",
+          "sky": 7,
+          "sum": 11
+        },
+        {
+          "earth": 17,
+          "key": "ajna",
+          "sky": 5,
+          "sum": 22
+        },
+        {
+          "earth": 13,
+          "key": "vishuddha",
+          "sky": 16,
+          "sum": 11
+        },
+        {
+          "earth": 22,
+          "key": "anahata",
+          "sky": 7,
+          "sum": 11
+        },
+        {
+          "earth": 9,
+          "key": "manipura",
+          "sky": 9,
+          "sum": 18
+        },
+        {
+          "earth": 16,
+          "key": "svadhisthana",
+          "sky": 9,
+          "sum": 7
+        },
+        {
+          "earth": 7,
+          "key": "muladhara",
+          "sky": 18,
+          "sum": 7
+        }
+      ],
+      "total": {
+        "earth": 16,
+        "sky": 8,
+        "sum": 15
+      }
+    },
     "core": {
       "bottom": 18,
       "center": 9,
@@ -1739,6 +1790,40 @@
     },
     "deprecated": {
       "lines.relationship": "since engine 1.1.0; use love_money (love, mid, money)"
+    },
+    "destinies": {
+      "earth": {
+        "name": "Sprawiedliwość",
+        "value": 11
+      },
+      "female": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "male": {
+        "name": "Księżyc",
+        "value": 18
+      },
+      "personal": {
+        "name": "Księżyc",
+        "value": 18
+      },
+      "planetary": {
+        "name": "Księżyc",
+        "value": 18
+      },
+      "sky": {
+        "name": "Rydwan",
+        "value": 7
+      },
+      "social": {
+        "name": "Pustelnik",
+        "value": 9
+      },
+      "spiritual": {
+        "name": "Pustelnik",
+        "value": 9
+      }
     },
     "heart_points": {
       "left": 22,
@@ -1870,7 +1955,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.1.0",
+    "engine_version": "1.2.0",
     "errors": [],
     "julian_day_ut": 2453556.20833333,
     "reference_date": "2026-07-31",
