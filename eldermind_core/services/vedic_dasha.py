@@ -96,6 +96,8 @@ NAKSHATRA_YONI: Final[dict[str, str]] = {
     "Revati": "Słoń",
 }
 
+# Nine nakshatras to each nadi, counted 1-2-3-3-2-1 from Ashwini. Until 1.4.1 the
+# last three broke the pattern: Purva Bhadrapada was Pitta and Uttara Bhadrapada Kapha.
 NAKSHATRA_NADI: Final[dict[str, str]] = {
     "Ashwini": "Vata",
     "Bharani": "Pitta",
@@ -121,8 +123,8 @@ NAKSHATRA_NADI: Final[dict[str, str]] = {
     "Shravana": "Kapha",
     "Dhanishta": "Pitta",
     "Shatabhisha": "Vata",
-    "Purva Bhadrapada": "Pitta",
-    "Uttara Bhadrapada": "Kapha",
+    "Purva Bhadrapada": "Vata",
+    "Uttara Bhadrapada": "Pitta",
     "Revati": "Kapha",
 }
 
