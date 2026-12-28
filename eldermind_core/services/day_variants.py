@@ -454,9 +454,10 @@ def _value_dict(value: tuple[int, ...]) -> dict:
 # sign of every body in both zodiacs and its nakshatra with pada (the Moon is
 # the one that moves within a day; the Sun changes sign on its ingress day),
 # the lagna with its nakshatra and pada, and the BaZi pillars (the hour pillar
-# every two hours, the day pillar at 23:00 local, the owner's decision of
-# 2026-11-10, which is what `compute_bazi` already does through cnlunar; the
-# year pillar at the Li Chun moment since 1.0.7, through `bazi.four_pillars`).
+# every two hours and the day pillar at 23:00, both of the true solar time of
+# the place since 1.4.0, so at other minutes of the clock in every town; the
+# year pillar at the Li Chun moment since 1.0.7; all through
+# `bazi.four_pillars`, as in `compute_bazi`).
 #
 # Choice of grid. The bisection is exact as long as no tracked value can leave
 # and come back between two samples. The fastest values hang on the horizon.
@@ -481,8 +482,8 @@ def _value_dict(value: tuple[int, ...]) -> dict:
 # still caught. Values that need a body's position (houses, signs,
 # nakshatras) keep the 10-minute grid of stage A1, which their speed allows
 # with a wide margin: a house changes only when a cusp overtakes the body, and
-# a sign or pada of a body lasts hours (the Moon's pada ~6 h). BaZi follows the
-# local clock in whole minutes and changes at the earliest after an hour.
+# a sign or pada of a body lasts hours (the Moon's pada ~6 h). A BaZi hour lasts
+# two hours of solar time; a month that turns inside one never turns back.
 
 #: Grid for the values driven by the horizon alone (see the note above).
 ANGLE_STEP_SECONDS = 60
@@ -548,9 +549,9 @@ class _Sky:
         return (rahu + 180.0) % 360.0
 
     def bazi(self, second: int) -> tuple[str, str, str, str]:
-        # The same function as `compute_bazi`: the year at the Li Chun moment,
-        # the rest from the local wall clock to the minute.
-        return four_pillars(self.ctx.local(second), self.jd(second))
+        # The same function as `compute_bazi`: the year and the month at their
+        # Jie, the day and the hour from the true solar time of the place.
+        return four_pillars(self.ctx.local(second), self.jd(second), self.longitude)
 
 
 def _nakshatra_key(longitude: float) -> tuple[int, int]:

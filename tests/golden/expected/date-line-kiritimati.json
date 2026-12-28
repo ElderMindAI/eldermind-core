@@ -506,6 +506,10 @@
       }
     },
     "na_yin": "长流水",
+    "pillar_time": {
+      "datetime": "1994-12-31T23:28",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "strong",
       "rationale": "Day Master Water is strong; Wood balances the chart.",
@@ -2038,7 +2042,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2449717.91736111,
     "reference_date": "2026-07-31",

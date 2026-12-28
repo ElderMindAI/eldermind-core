@@ -506,6 +506,10 @@
       }
     },
     "na_yin": "井泉水",
+    "pillar_time": {
+      "datetime": "1985-06-15T13:53",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "strong",
       "rationale": "Day Master Wood is strong; Fire balances the chart.",
@@ -1942,7 +1946,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2446232.02083333,
     "reference_date": "2026-07-31",

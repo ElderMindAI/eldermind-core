@@ -182,6 +182,8 @@ def _summarize_bazi(data: dict[str, Any]) -> dict[str, Any]:
         "month_pillar": _pillar(data.get("month_pillar")),
         "day_pillar": _pillar(data.get("day_pillar")),
         "hour_pillar": _pillar(data.get("hour_pillar")),
+        # Engine 1.4.0: which clock the day and the hour were read from.
+        "pillar_time": data.get("pillar_time"),
         "day_master_strength": useful_god.get("day_master_strength"),
         "useful_element": useful_god.get("useful_element"),
         "element_count": data.get("element_count"),

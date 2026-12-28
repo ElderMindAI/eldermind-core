@@ -506,6 +506,10 @@
       }
     },
     "na_yin": "大林木",
+    "pillar_time": {
+      "datetime": "1988-03-15T18:22",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "strong",
       "rationale": "Day Master Earth is strong; Metal balances the chart.",
@@ -1937,7 +1941,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2447236.48958333,
     "reference_date": "2026-07-31",

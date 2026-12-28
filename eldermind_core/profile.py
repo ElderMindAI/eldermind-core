@@ -261,6 +261,7 @@ def compute_profile(
             gender=subject.gender,
             julian_day_ut=jd_ut,
             reference_date=reference_date,
+            longitude=subject.longitude,
         ),
         "numerology": lambda: compute_numerology(
             birth_date=subject.birth_date,

@@ -515,6 +515,10 @@
       }
     },
     "na_yin": "海中金",
+    "pillar_time": {
+      "datetime": "1980-06-21T11:14",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "weak",
       "rationale": "Day Master Wood is weak; Water balances the chart.",
@@ -1898,7 +1902,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [
       {
         "code": "HOUSE_SYSTEM_UNAVAILABLE",

@@ -497,6 +497,10 @@
       }
     },
     "na_yin": "井泉水",
+    "pillar_time": {
+      "datetime": "1970-07-04T21:10",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "weak",
       "rationale": "Day Master Wood is weak; Water balances the chart.",
@@ -1907,7 +1911,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2440771.96527778,
     "reference_date": "2026-07-31",
