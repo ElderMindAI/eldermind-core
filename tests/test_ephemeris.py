@@ -10,7 +10,7 @@ from datetime import date, time
 
 import pytest
 
-from eldermind_core.core.config import NAKSHATRA_BODIES
+from eldermind_core.core.config import NAKSHATRA_BODIES, NAKSHATRA_NAMES
 from eldermind_core.services.ephemeris import (
     compute_all_planets,
     compute_houses,
@@ -22,7 +22,7 @@ from eldermind_core.services.ephemeris import (
     _longitude_to_nakshatra,
 )
 from eldermind_core.services.sade_sati import compute_sade_sati
-from eldermind_core.services.vedic_dasha import compute_avakahada_chakra
+from eldermind_core.services.vedic_dasha import NAKSHATRA_NADI, compute_avakahada_chakra
 
 
 def test_julian_day_conversion() -> None:
@@ -291,6 +291,18 @@ def test_avakahada_chakra_mappings() -> None:
     assert rohini["gana"] == "Manushya"
     assert rohini["nadi"] == "Kapha"
     assert rohini["varna"] == "Vaishya"
+
+
+def test_nadi_runs_there_and_back_through_the_nakshatras() -> None:
+    """Vata, Pitta, Kapha, Kapha, Pitta, Vata and again from Ashwini: nine nakshatras to each.
+
+    Read 2026-12-28 in the tables of saravali.github.io, onlinejyotish.com and
+    jagannathhora.com, which agree on all twenty-seven.
+    """
+    pattern = ("Vata", "Pitta", "Kapha", "Kapha", "Pitta", "Vata")
+    assert [NAKSHATRA_NADI[name] for name in NAKSHATRA_NAMES] == [pattern[i % 6] for i in range(27)]
+    assert compute_avakahada_chakra("Purva Bhadrapada", "Aquarius")["nadi"] == "Vata"
+    assert compute_avakahada_chakra("Uttara Bhadrapada", "Pisces")["nadi"] == "Pitta"
 
 
 def test_avakahada_varna_follows_sign_not_nakshatra() -> None:

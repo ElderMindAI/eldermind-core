@@ -91,6 +91,9 @@ __version__ = "1.0.0"
 #: New field `pillar_time`: the time used and its kind. Day and hour are now
 #: counted directly instead of through cnlunar (same results; cnlunar failed on
 #: dates after 2100).
-ENGINE_VERSION = "1.4.0"
+#: 1.4.1 (2026-12-28): Avakahada Nadi of Purva Bhadrapada (Vata, was Pitta) and
+#: Uttara Bhadrapada (Pitta, was Kapha), the classical nine nakshatras to each
+#: nadi. Moves `nadi` for a Moon in one of these two, about 7% of births.
+ENGINE_VERSION = "1.4.1"
 
 __all__ = ["ENGINE_VERSION", "__version__"]
