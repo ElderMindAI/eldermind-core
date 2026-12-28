@@ -72,6 +72,12 @@ __version__ = "1.0.0"
 #: male, female, social, spiritual, planetary) and the `chakras` table (seven
 #: rows and column totals); new function `compute_couple_matrix` for two
 #: people. No existing number moved.
-ENGINE_VERSION = "1.2.0"
+#: 1.2.1 (2026-12-28): year windows for a birth day without an hour —
+#: `exact_from` is the first day the aspect is exact to some moment of the
+#: birth day. It was the middle between the found moment and the last sample
+#: before the stretch: days late, for a slow planet up to seven weeks, and for
+#: a stretch shorter than a day sometimes one day early.
+#: `exact_to` and every window with a known birth time are unchanged.
+ENGINE_VERSION = "1.2.1"
 
 __all__ = ["ENGINE_VERSION", "__version__"]

@@ -148,8 +148,8 @@ def _moon_stays(target: dict, orb: float, travelled: Sequence[float], grid: Sequ
 def _exact_edges(name: str, target: dict, peak: float, step: float) -> tuple[float, float]:
     """From when until when the body stands on the arc of a point, going out from a moment when it does.
 
-    Not `_exact_range` of `year_windows`: that one gives the middle between
-    `peak` and a sample outside instead of the first edge.
+    The same stretch as `_exact_range` of `year_windows` gives, found without
+    its grid; a test holds the dates of the two together.
     """
 
     def inside(t: float) -> bool:

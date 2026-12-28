@@ -9,14 +9,17 @@ published 2027 almanac (NASA eclipse catalogue).
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import cnlunar
 import pytest
 
 from eldermind_core.services import year_windows as yw
 from eldermind_core.services.ephemeris import compute_transit_windows
+from eldermind_core.services.natal_transits import natal_transits
 from eldermind_core.services.transits import (
+    EXACT_ORB,
     aspect_orb,
     julian_day_at_noon,
     longitude_speed,
@@ -93,6 +96,57 @@ def test_arc_widens_the_span_and_gives_an_exact_range(jupiter_point):
     assert wide["start"] <= plain["start"] and wide["end"] >= plain["end"]
     exact = [p for p in wide["passes"] if p["exact"]]
     assert exact and all(p["exact_from"] <= p["date"] <= p["exact_to"] for p in exact)
+
+
+#: Made-up arcs of a birth day without an hour: the Sun covers almost a degree, the node a few minutes of arc.
+ARCS = [yw.natal_point("Sun", 54.3, 0.48), yw.natal_point("Sun", 94.6, 0.48), yw.natal_point("TrueNode", 310.26, 0.027)]
+
+
+@pytest.mark.parametrize("body", ["Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"])
+def test_exact_range_runs_from_the_first_edge_to_the_last(body):
+    """Outside just before the first moment and just after the last one, exact all the way between them."""
+    grid = [julian_day_at_noon(date(YEAR - 3, 1, 1)) + n for n in range(7 * 365)]
+    series = [tropical_longitude(jd, body) for jd in grid]
+    minutes = 2 / 1440
+    checked = 0
+    for point in ARCS:
+        for angle, aspect in yw.SPAN_ASPECTS:
+            def exact(t: float, point=point, angle=angle) -> bool:
+                return yw._orb_to(point, tropical_longitude(t, body), angle) < EXACT_ORB
+
+            for found in (p for w in yw.aspect_groups(body, point, angle, grid, series) for s in w for p in s["passes"]):
+                if not found["exact"]:
+                    continue
+                first, last = found["exact_from_jd"], found["exact_to_jd"]
+                case = (point["name"], aspect, first, found["jd"], last)
+                assert first <= found["jd"] <= last, case
+                assert not exact(first - minutes) and exact(first + minutes), case
+                assert exact(last - minutes) and not exact(last + minutes), case
+                assert all(exact(first + minutes + (last - first - 2 * minutes) * n / 24) for n in range(25)), case
+                checked += 1
+    assert checked
+
+
+def test_exact_dates_are_those_of_the_calculator():
+    """The live chart has its own search for the edges; the same person must not read two dates."""
+    windows = yw.aspect_spans(ARCS[:1], YEAR)
+    ours = {(w["body"], w["aspect"], w["start_utc"]): w for w in windows}
+    warsaw = ZoneInfo("Europe/Warsaw")
+
+    def day(stamp: str) -> str:
+        return datetime.fromisoformat(stamp).astimezone(warsaw).date().isoformat()
+
+    compared = 0
+    first, last = (datetime(YEAR, *parts, tzinfo=UTC) for parts in ((1, 1), (12, 31)))
+    for other in natal_transits(ARCS[:1], first, last, ["Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]):
+        window = ours.get((other["body"], other["aspect"], other["stays"][0]["from"].replace(":00Z", "Z")))
+        if window is None:
+            continue  # a sextile, or a square or trine of Mars: not in the calendar
+        assert [(p["exact_from"], p["exact_to"]) for p in window["passes"] if p["exact"]] == [
+            (day(p["exact_from"]), day(p["exact_until"])) for p in other["passes"] if p["exact"]
+        ], window["id"]
+        compared += len(window["passes"])
+    assert compared >= 5
 
 
 def test_exact_ranges_never_overlap_within_a_window():

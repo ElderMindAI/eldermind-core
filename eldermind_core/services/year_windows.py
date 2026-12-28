@@ -178,7 +178,8 @@ def _exact_range(orb, peak: float, grid: list[float], orbs: list[float], i: int)
         left -= 1
     while right < len(grid) - 1 and orbs[right] < EXACT_ORB:
         right += 1
-    return bisect_change(inside, peak, grid[left]), bisect_change(inside, peak, grid[right])
+    # `bisect_change` wants the earlier moment first; the other way round it gives the middle.
+    return bisect_change(inside, grid[left], peak), bisect_change(inside, peak, grid[right])
 
 
 def aspect_groups(
