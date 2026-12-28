@@ -77,7 +77,7 @@ def _natal(jd: float, local, latitude: float, longitude: float) -> dict[str, dic
             found[f"sign_sidereal.{entry['name']}"] = {"sign": entry["sign"]}
             found[f"nakshatra.{entry['name']}"] = _nak(entry)
 
-    bazi = compute_bazi(local.date(), local.time().replace(tzinfo=None), julian_day_ut=jd)
+    bazi = compute_bazi(local.date(), local.time().replace(tzinfo=None), julian_day_ut=jd, longitude=longitude)
     found["bazi"] = {name: bazi[f"{name}_pillar"]["hanzi"] for name in PILLARS}
     return found
 
@@ -153,9 +153,11 @@ def test_what_each_day_was_picked_for() -> None:
     assert [w["code"] for w in fall_back["warnings"]] == ["CLOCK_CHANGE"]
     hours = [s["value"]["hour"] for s in fall_back["factors"]["bazi"]["segments"]]
     assert len(hours) == 13 and hours[0][1] == "子" and hours[-1][1] == "子"
-    # The day pillar changes at 23:00 local (decision of 2026-11-10).
+    # The day pillar changes at 23:00 of true solar time (1.4.0). On this day the
+    # Sun in Warsaw is 1 h 40 min ahead of UT, so that is 21:20 UT: 22:20 on the
+    # clock, already back on winter time.
     day_change = [c for c in fall_back["changes"] if any(f["factor"] == "bazi" and f["from"]["day"] != f["to"]["day"] for f in c["factors"])]
-    assert [c["time"] for c in day_change] == ["23:00"]
+    assert [c["time"] for c in day_change] == ["22:20"]
 
     high = _factors(*HIGH_NORTH)
     shortest = min(s["seconds"] for s in high["factors"]["lagna_nakshatra"]["segments"][1:-1])

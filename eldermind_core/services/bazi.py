@@ -1,15 +1,16 @@
 """BaZi (Four Pillars of Destiny).
 
 The year and month pillars change at Li Chun and the other Jie (the Sun at
-315° + 30°k, Swiss Ephemeris, to the moment in UT); the day and hour pillars
-come from the ``cnlunar`` package on the local wall clock. See `four_pillars`.
+315° + 30°k, Swiss Ephemeris, to the moment in UT). The day and hour pillars
+follow the true solar time of the birth place, the day changing at 23:00 of
+that time; without a place they follow standard time. See `four_pillars`.
 """
 
 import math
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Final
+from zoneinfo import ZoneInfo
 
-import cnlunar
 import swisseph as swe
 from cnlunar.config import the60HeavenlyEarth, theHalf60HeavenlyEarth5ElementsList
 
@@ -380,23 +381,94 @@ def month_pillar_hanzi(julian_day_ut: float) -> str:
     return HEAVENLY_STEMS_HANZI[stem] + list(ZODIAC_ANIMALS)[(2 + k) % 12]
 
 
-def four_pillars(local: datetime, julian_day_ut: float) -> tuple[str, str, str, str]:
+#: The clocks the day and hour pillars can be read from (see `pillar_time`).
+TRUE_SOLAR_TIME: Final[str] = "true_solar"
+STANDARD_TIME: Final[str] = "standard"
+CLOCK_TIME: Final[str] = "clock"
+
+_DAY: Final[timedelta] = timedelta(days=1)
+
+#: 29 January 2019 was a 丙寅 day, number 2 of the cycle of sixty.
+_DAY_CYCLE_ANCHOR: Final[int] = date(2019, 1, 29).toordinal() - 2
+
+
+def _utc_of(julian_day_ut: float) -> datetime:
+    """The moment of a Julian Day UT, to the second (a double holds it to ~0.05 ms)."""
+    year, month, day, hour = swe.revjul(julian_day_ut)
+    return datetime(year, month, day, tzinfo=timezone.utc) + timedelta(seconds=round(hour * 3600.0))
+
+
+def true_solar_time(julian_day_ut: float, longitude: float) -> datetime:
+    """What a sundial at `longitude` (degrees, east positive) shows, as a naive datetime.
+
+    UT, four minutes for every degree of longitude and the equation of time
+    (Swiss Ephemeris): noon is the moment the Sun crosses the meridian. No time
+    zone and no summer time enter it.
+    """
+    equation = float(swe.time_equ(julian_day_ut))  # days, apparent minus mean time
+    return _utc_of(julian_day_ut).replace(tzinfo=None) + timedelta(days=longitude / 360.0 + equation)
+
+
+def pillar_time(
+    local: datetime, julian_day_ut: float, longitude: float | None = None
+) -> tuple[datetime, str]:
+    """The time the day and hour pillars are read from, and which clock it is.
+
+    * ``true_solar`` - with the longitude of the birth place. The calendar date
+      is the one of `local`: beyond the date line (Kiribati, Tonga, Samoa) UT
+      with the longitude alone would give the day before.
+    * ``standard`` - no place, but `local` carries a time zone: the wall clock
+      without its summer hour. That hour comes from the zone's own flag, right
+      for all of Europe/Warsaw's history but not everywhere (tzdata calls the
+      Irish winter the exception, and counts the British double summer time of
+      the 1940s as one hour), which is one more reason to pass a longitude.
+    * ``clock`` - no place and no zone: `local` as it stands.
+    """
+    clock = local.replace(tzinfo=None, fold=0)
+    if longitude is not None:
+        solar = true_solar_time(julian_day_ut, longitude)
+        return solar + round((clock - solar) / _DAY) * _DAY, TRUE_SOLAR_TIME
+    if local.tzinfo is not None:
+        return clock - max(local.dst() or timedelta(0), timedelta(0)), STANDARD_TIME
+    return clock, CLOCK_TIME
+
+
+def day_hour_pillars(moment: datetime) -> tuple[str, str]:
+    """Day and hour pillars (hanzi pairs) for a reading of the clock `pillar_time` chose.
+
+    The days run through the cycle of sixty without a break and change at
+    23:00, with the 子 hour (the owner's decision of 2026-11-10). The hours are
+    pairs, 子 from 23:00 to 01:00, and their stem follows from the day (五鼠遁):
+    twelve hours of a day, sixty of five days, so the same cycle again.
+    """
+    day = (moment + timedelta(hours=1)).toordinal() - _DAY_CYCLE_ANCHOR
+    hour = day * 12 + (moment.hour + 1) // 2 % 12
+    return the60HeavenlyEarth[day % 60], the60HeavenlyEarth[hour % 60]
+
+
+def four_pillars(
+    local: datetime, julian_day_ut: float, longitude: float | None = None
+) -> tuple[str, str, str, str]:
     """(year, month, day, hour) pillars for a birth moment, as hanzi pairs.
 
     The one place the pillars come from, for `compute_bazi` and for the
     whole-day variants (`day_variants`). The year and the month follow the
-    Sun to the moment in UT (Li Chun and the other Jie, Swiss Ephemeris); the
-    day and the hour come from cnlunar on the local wall clock to the minute
-    (the day changing at 23:00 local, the owner's decision of 2026-11-10).
+    Sun to the moment in UT (Li Chun and the other Jie, Swiss Ephemeris). The
+    day and the hour follow the true solar time of the birth place at
+    `longitude` (ENGINE_VERSION 1.4.0, the owner's decision of 2026-12-28),
+    and without a place standard time; `pillar_time` says which.
+
+    Args:
+        local: The wall clock at the birth place. With a time zone attached it
+            can be freed of summer time when there is no longitude.
+        julian_day_ut: The same moment in UT.
+        longitude: The birth place, decimal degrees, east positive.
     """
-    lunar = cnlunar.Lunar(
-        datetime(local.year, local.month, local.day, local.hour, local.minute), godType="8char"
-    )
+    moment, _ = pillar_time(local, julian_day_ut, longitude)
     return (
         year_pillar_hanzi(julian_day_ut),
         month_pillar_hanzi(julian_day_ut),
-        lunar.day8Char,
-        lunar.twohour8Char,
+        *day_hour_pillars(moment),
     )
 
 
@@ -535,6 +607,8 @@ def compute_bazi(
     gender: str | None = None,
     julian_day_ut: float | None = None,
     reference_date: date | None = None,
+    longitude: float | None = None,
+    timezone_name: str | None = None,
 ) -> dict:
     """Compute the full Four Pillars BaZi reading for a birth moment.
 
@@ -554,10 +628,21 @@ def compute_bazi(
             Every engine caller (`compute_profile`) passes it.
         reference_date: Date the current Da Yun pillar (`is_current`) is
             reported for. Defaults to today (UTC).
+        longitude: Birth place, decimal degrees, east positive. The day and
+            hour pillars then follow its true solar time; needs
+            `julian_day_ut`. Every caller that knows the place passes it.
+        timezone_name: IANA zone, for a birth without a place: the day and
+            hour pillars then follow its standard time. Not used when there is
+            a longitude. With neither they follow the wall clock as given.
 
     Returns:
         Dictionary with all four pillars, Day Master, and Da Yun timeline.
+        ``pillar_time`` is the time the day and hour pillars were read from
+        (to the minute, seconds dropped) and its ``kind``: ``true_solar``,
+        ``standard`` or ``clock``.
     """
+    if longitude is not None and julian_day_ut is None:
+        raise ValueError("true solar time needs the birth moment in UT: pass julian_day_ut with longitude")
     dt = datetime(
         year=birth_date.year,
         month=birth_date.month,
@@ -569,7 +654,13 @@ def compute_bazi(
         moment_jd = swe.julday(dt.year, dt.month, dt.day, dt.hour + dt.minute / 60.0)
     else:
         moment_jd = julian_day_ut
-    year_hanzi, month_hanzi, day_hanzi, hour_hanzi = four_pillars(dt, moment_jd)
+    local = dt
+    if longitude is None and timezone_name is not None:
+        zone = ZoneInfo(timezone_name)
+        # From UT when it is known: it says which of two repeated hours is meant.
+        local = dt.replace(tzinfo=zone) if julian_day_ut is None else _utc_of(julian_day_ut).astimezone(zone)
+    year_hanzi, month_hanzi, day_hanzi, hour_hanzi = four_pillars(local, moment_jd, longitude)
+    used, kind = pillar_time(local, moment_jd, longitude)
 
     day_master_hanzi = day_hanzi[0]
     year_pillar = _pillar_info(year_hanzi, day_master_hanzi)
@@ -603,6 +694,7 @@ def compute_bazi(
         "month_pillar": month_pillar,
         "day_pillar": day_pillar,
         "hour_pillar": hour_pillar,
+        "pillar_time": {"kind": kind, "datetime": used.isoformat(timespec="minutes")},
         "day_master": day_master,
         "element_count": element_count,
         "useful_god": useful_god,

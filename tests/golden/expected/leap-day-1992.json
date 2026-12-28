@@ -488,6 +488,10 @@
       }
     },
     "na_yin": "涧下水",
+    "pillar_time": {
+      "datetime": "1992-03-01T00:10",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "weak",
       "rationale": "Day Master Fire is weak; Wood balances the chart.",
@@ -1859,7 +1863,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2448682.45763889,
     "reference_date": "2026-07-31",

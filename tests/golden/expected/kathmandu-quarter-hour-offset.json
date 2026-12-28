@@ -506,6 +506,10 @@
       }
     },
     "na_yin": "天河水",
+    "pillar_time": {
+      "datetime": "2001-04-14T11:06",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "strong",
       "rationale": "Day Master Fire is strong; Earth balances the chart.",
@@ -2020,7 +2024,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2452013.72638889,
     "reference_date": "2026-07-31",

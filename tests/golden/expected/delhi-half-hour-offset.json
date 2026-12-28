@@ -432,46 +432,28 @@
       }
     },
     "element_count": {
-      "Earth": 2,
-      "Fire": 2,
+      "Earth": 3,
+      "Fire": 1,
       "Metal": 2,
       "Water": 2,
       "Wood": 0
     },
     "hour_pillar": {
       "branch": {
-        "animal": "Snake",
-        "element": "Fire",
-        "hanzi": "巳",
-        "polarity": "Yin"
+        "animal": "Dragon",
+        "element": "Earth",
+        "hanzi": "辰",
+        "polarity": "Yang"
       },
-      "hanzi": "癸巳",
+      "hanzi": "壬辰",
       "stem": {
         "element": "Water",
-        "english": "Gui",
-        "hanzi": "癸",
-        "polarity": "Yin"
+        "english": "Ren",
+        "hanzi": "壬",
+        "polarity": "Yang"
       },
       "ten_gods": {
         "hidden_stems_ten_gods": [
-          {
-            "stem": {
-              "element": "Fire",
-              "english": "Bing",
-              "hanzi": "丙",
-              "polarity": "Yang"
-            },
-            "ten_god": "Równy Brat (Bi Jian)"
-          },
-          {
-            "stem": {
-              "element": "Metal",
-              "english": "Geng",
-              "hanzi": "庚",
-              "polarity": "Yang"
-            },
-            "ten_god": "Niebezpośrednie Bogactwo (Pian Cai)"
-          },
           {
             "stem": {
               "element": "Earth",
@@ -480,9 +462,27 @@
               "polarity": "Yang"
             },
             "ten_god": "Bóg Jedzenia (Shi Shen)"
+          },
+          {
+            "stem": {
+              "element": "Wood",
+              "english": "Yi",
+              "hanzi": "乙",
+              "polarity": "Yin"
+            },
+            "ten_god": "Bezpośrednia Pieczęć (Zheng Yin)"
+          },
+          {
+            "stem": {
+              "element": "Water",
+              "english": "Gui",
+              "hanzi": "癸",
+              "polarity": "Yin"
+            },
+            "ten_god": "Bezpośredni Urzędnik (Zheng Guan)"
           }
         ],
-        "stem_ten_god": "Bezpośredni Urzędnik (Zheng Guan)"
+        "stem_ten_god": "Siedem Zabójców (Qi Sha)"
       }
     },
     "month_pillar": {
@@ -533,6 +533,10 @@
       }
     },
     "na_yin": "砂中土",
+    "pillar_time": {
+      "datetime": "1972-01-26T08:56",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "weak",
       "rationale": "Day Master Fire is weak; Wood balances the chart.",
@@ -2160,7 +2164,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2441342.66666667,
     "reference_date": "2026-07-31",

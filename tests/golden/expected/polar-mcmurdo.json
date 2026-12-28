@@ -443,46 +443,55 @@
     "element_count": {
       "Earth": 1,
       "Fire": 2,
-      "Metal": 3,
-      "Water": 2,
+      "Metal": 4,
+      "Water": 1,
       "Wood": 0
     },
     "hour_pillar": {
       "branch": {
-        "animal": "Horse",
+        "animal": "Snake",
         "element": "Fire",
-        "hanzi": "午",
-        "polarity": "Yang"
+        "hanzi": "巳",
+        "polarity": "Yin"
       },
-      "hanzi": "壬午",
+      "hanzi": "辛巳",
       "stem": {
-        "element": "Water",
-        "english": "Ren",
-        "hanzi": "壬",
-        "polarity": "Yang"
+        "element": "Metal",
+        "english": "Xin",
+        "hanzi": "辛",
+        "polarity": "Yin"
       },
       "ten_gods": {
         "hidden_stems_ten_gods": [
           {
             "stem": {
               "element": "Fire",
-              "english": "Ding",
-              "hanzi": "丁",
-              "polarity": "Yin"
+              "english": "Bing",
+              "hanzi": "丙",
+              "polarity": "Yang"
             },
-            "ten_god": "Bezpośredni Urzędnik (Zheng Guan)"
+            "ten_god": "Siedem Zabójców (Qi Sha)"
+          },
+          {
+            "stem": {
+              "element": "Metal",
+              "english": "Geng",
+              "hanzi": "庚",
+              "polarity": "Yang"
+            },
+            "ten_god": "Równy Brat (Bi Jian)"
           },
           {
             "stem": {
               "element": "Earth",
-              "english": "Ji",
-              "hanzi": "己",
-              "polarity": "Yin"
+              "english": "Wu",
+              "hanzi": "戊",
+              "polarity": "Yang"
             },
-            "ten_god": "Bezpośrednia Pieczęć (Zheng Yin)"
+            "ten_god": "Częściowa Pieczęć (Pian Yin)"
           }
         ],
-        "stem_ten_god": "Bóg Jedzenia (Shi Shen)"
+        "stem_ten_god": "Grabieżca Bogactwa (Jie Cai)"
       }
     },
     "month_pillar": {
@@ -515,6 +524,10 @@
       }
     },
     "na_yin": "石榴木",
+    "pillar_time": {
+      "datetime": "1990-12-21T10:09",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "strong",
       "rationale": "Day Master Metal is strong; Water balances the chart.",
@@ -1909,7 +1922,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [
       {
         "code": "HOUSE_SYSTEM_UNAVAILABLE",

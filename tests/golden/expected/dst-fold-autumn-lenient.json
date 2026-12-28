@@ -515,6 +515,10 @@
       }
     },
     "na_yin": "钗钏金",
+    "pillar_time": {
+      "datetime": "1993-09-26T02:02",
+      "kind": "true_solar"
+    },
     "useful_god": {
       "day_master_strength": "strong",
       "rationale": "Day Master Metal is strong; Water balances the chart.",
@@ -1924,7 +1928,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.2.1",
+    "engine_version": "1.4.0",
     "errors": [],
     "julian_day_ut": 2449256.52083333,
     "reference_date": "2026-07-31",
