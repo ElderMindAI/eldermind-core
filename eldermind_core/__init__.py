@@ -78,6 +78,9 @@ __version__ = "1.0.0"
 #: before the stretch: days late, for a slow planet up to seven weeks, and for
 #: a stretch shorter than a day sometimes one day early.
 #: `exact_to` and every window with a known birth time are unchanged.
+#: Also in 1.2.1 (2026-12-28, before any deploy): the year windows look at
+#: Mercury every 12 hours instead of every noon, so a conjunction that begins
+#: and ends between two noons is found (about 1 in 170 was lost).
 ENGINE_VERSION = "1.2.1"
 
 __all__ = ["ENGINE_VERSION", "__version__"]

@@ -12,7 +12,6 @@ shown here has the same moments as in the calendar of a year. What is added:
 * each side of an aspect by itself (60 degrees before a point and 60 after it).
   A fast planet gets from one to the other within the pause that joins the
   passes of one retrograde loop, and they are two events;
-* a denser grid for Mercury, which can cross the whole orb between two noons;
 * a shorter way for the Moon, which makes over a hundred transits a month and
   never turns back: each edge is one crossing, found with a few positions.
 
