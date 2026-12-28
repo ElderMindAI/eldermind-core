@@ -164,6 +164,24 @@ def test_fast_planets_only_conjunctions_and_one_solar_return_a_year():
     assert len(returns) == 1 and len(returns[0]["passes"]) == 1
 
 
+def test_mercury_between_two_noons_is_found():
+    """At its fastest it crosses the orb of 1 degree in less than a day: exact at midnight, away at both noons."""
+    [window] = [
+        w for w in yw.aspect_spans([yw.natal_point("Sun", 34.37)], YEAR, bodies=("Mercury",)) if w["start"][:7] == "2027-04"
+    ]
+    assert [p["date"] for p in window["passes"]] == ["2027-04-27"]
+    noons = [aspect_orb(tropical_longitude(julian_day_at_noon(date(YEAR, 4, day)), "Mercury"), 34.37, 0.0) for day in (26, 27)]
+    assert min(noons) > yw.SPAN_ORBS["Mercury"]
+
+
+def test_no_body_can_cross_its_orb_between_two_samples():
+    """The daily speed never carries a planet over both edges of the orb from one sample to the next."""
+    noons = [julian_day_at_noon(date(YEAR - 1, 1, 1)) + n for n in range(3 * 365)]
+    for body, orb in yw.SPAN_ORBS.items():
+        fastest = max(abs(longitude_speed(jd, body)) for jd in noons)
+        assert fastest / yw.SAMPLES_PER_DAY.get(body, 1) < 2 * orb, body
+
+
 def test_point_range_across_aries():
     point = yw.point_range("Sun", [359.6, 359.9, 0.2, 0.4])
     assert point["half_width"] == pytest.approx(0.4)

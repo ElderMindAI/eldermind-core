@@ -60,6 +60,9 @@ SPAN_ORBS = {
     "Mercury": 1.0,
     "Venus": 1.0,
 }
+#: Moments a day a body is looked at, where one is not enough: Mercury makes up
+#: to 2.2 degrees a day and can cross the whole orb between two noons.
+SAMPLES_PER_DAY = {"Mercury": 2}
 SLOW_BODIES = ("Jupiter", "Saturn", "Uranus", "Neptune", "Pluto", "TrueNode")
 #: As in M9: the fast planets count only in conjunction with the natal Sun,
 #: Moon or Ascendant, the days a calendar can name in one line.
@@ -133,8 +136,10 @@ def _stamp(jd_ut: float, tz: ZoneInfo) -> dict:
     return {"date": _local_date(jd_ut, tz).isoformat(), "moment_utc": jd_to_moment(jd_ut)}
 
 
-def _grid(first: date, last: date) -> list[float]:
-    return [julian_day_at_noon(first + timedelta(days=i)) for i in range((last - first).days + 1)]
+def _grid(first: date, last: date, per_day: int = 1) -> list[float]:
+    """Moments from noon to noon, `per_day` of them a day."""
+    start = julian_day_at_noon(first)
+    return [start + i / per_day for i in range((last - first).days * per_day + 1)]
 
 
 def _runs(flags: list[bool]) -> list[tuple[int, int]]:
@@ -361,10 +366,11 @@ def aspect_spans(
     zone = ZoneInfo(tz)
     bounds = (date(year, 1, 1), date(year, 12, 31))
     margin = _SCAN_MARGIN_DAYS if set(bodies) - set(FAST_BODIES) - {"Mars"} else 200
-    grid = _grid(bounds[0] - timedelta(days=margin), bounds[1] + timedelta(days=margin))
+    scan = bounds[0] - timedelta(days=margin), bounds[1] + timedelta(days=margin)
     targets = [p for p in points if p["name"] in NATAL_TARGETS]
     windows: list[dict] = []
     for body in bodies:
+        grid = _grid(*scan, SAMPLES_PER_DAY.get(body, 1))
         series = [tropical_longitude(jd, body) for jd in grid]
         for point in targets:
             for angle, aspect in SPAN_ASPECTS:
