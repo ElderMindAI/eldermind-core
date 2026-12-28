@@ -181,18 +181,24 @@ def _exact_range(orb, peak: float, grid: list[float], orbs: list[float], i: int)
     return bisect_change(inside, peak, grid[left]), bisect_change(inside, peak, grid[right])
 
 
-def _aspect_windows_for(
+def aspect_groups(
     body: str,
     point: dict,
     angle: float,
-    aspect: str,
     grid: list[float],
     series: list[float],
-    year: tuple[date, date],
-    tz: ZoneInfo,
-    house_cusps: list[dict] | None,
-) -> list[dict]:
-    limit = SPAN_ORBS[body]
+    *,
+    limit: float | None = None,
+) -> list[list[dict]]:
+    """Every stay of a body within the orb of one aspect, grouped into windows.
+
+    `series` holds the longitudes of the body at the moments of `grid` (Julian
+    Days). A window is a list of stays, each with ``start_jd``, ``end_jd`` and
+    its ``passes``: ``jd``, ``orb``, ``exact`` and, for a point known only as
+    an arc, ``exact_from_jd`` and ``exact_to_jd``. A stay cut by either end of
+    the grid is left out, so the grid has to reach beyond what is asked about.
+    """
+    limit = SPAN_ORBS[body] if limit is None else limit
 
     def orb(t: float) -> float:
         return _orb_to(point, tropical_longitude(t, body), angle)
@@ -210,49 +216,72 @@ def _aspect_windows_for(
             moment, best = minimize(orb, grid[i - 1], grid[i + 1])
             if best > limit:
                 continue
-            longitude = tropical_longitude(moment, body)
-            entry = {
-                **_stamp(moment, tz),
-                "jd": moment,
-                "orb": round(best, 2),
-                "exact": best < EXACT_ORB,
-                "retrograde": longitude_speed(moment, body) < 0.0,
-                "sign": sign_of(longitude),
-            }
-            if point["half_width"] > 0 and entry["exact"]:
-                low, high = _exact_range(orb, moment, grid, orbs, i)
-                entry["exact_from"] = _local_date(low, tz).isoformat()
-                entry["exact_to"] = _local_date(high, tz).isoformat()
-            if house_cusps:
-                entry["natal_house"] = _which_house(longitude, house_cusps)
-            previous = passes[-1] if passes else None
-            if previous and "exact_from" in entry and "exact_to" in previous and entry["exact_from"] <= previous["exact_to"]:
-                # Two minima inside one stretch of exactness (a station on the
-                # arc): one pass, the stretch running to the later end.
-                previous["exact_to"] = max(previous["exact_to"], entry["exact_to"])
-                continue
-            passes.append(entry)
+            found = {"jd": moment, "orb": best, "exact": best < EXACT_ORB}
+            if point["half_width"] > 0 and found["exact"]:
+                found["exact_from_jd"], found["exact_to_jd"] = _exact_range(orb, moment, grid, orbs, i)
+            passes.append(found)
         segments.append({"start_jd": start, "end_jd": end, "passes": passes})
 
     if body == "TrueNode":
         # The wobbling node slips out of the orb and back within days; that
         # is one stay, not several.
-        merged: list[dict] = []
-        for group in _group(segments, NODE_CLUSTER_DAYS):
-            merged.append({
+        segments = [
+            {
                 "start_jd": group[0]["start_jd"],
                 "end_jd": group[-1]["end_jd"],
                 "passes": [p for seg in group for p in seg["passes"]],
-            })
-        segments = merged
+            }
+            for group in _group(segments, NODE_CLUSTER_DAYS)
+        ]
+    return _group(segments, _LOOP_GAP_DAYS.get(body, _DEFAULT_LOOP_GAP_DAYS))
 
+
+def _dated_passes(body: str, found: list[dict], tz: ZoneInfo, house_cusps: list[dict] | None) -> list[dict]:
+    """The passes of one stay as the calendar prints them."""
+    passes: list[dict] = []
+    for item in found:
+        longitude = tropical_longitude(item["jd"], body)
+        entry = {
+            **_stamp(item["jd"], tz),
+            "jd": item["jd"],
+            "orb": round(item["orb"], 2),
+            "exact": item["exact"],
+            "retrograde": longitude_speed(item["jd"], body) < 0.0,
+            "sign": sign_of(longitude),
+        }
+        if "exact_from_jd" in item:
+            entry["exact_from"] = _local_date(item["exact_from_jd"], tz).isoformat()
+            entry["exact_to"] = _local_date(item["exact_to_jd"], tz).isoformat()
+        if house_cusps:
+            entry["natal_house"] = _which_house(longitude, house_cusps)
+        previous = passes[-1] if passes else None
+        if previous and "exact_from" in entry and "exact_to" in previous and entry["exact_from"] <= previous["exact_to"]:
+            # Two minima inside one stretch of exactness (a station on the
+            # arc): one pass, the stretch running to the later end.
+            previous["exact_to"] = max(previous["exact_to"], entry["exact_to"])
+            continue
+        passes.append(entry)
+    return passes
+
+
+def _aspect_windows_for(
+    body: str,
+    point: dict,
+    angle: float,
+    aspect: str,
+    grid: list[float],
+    series: list[float],
+    year: tuple[date, date],
+    tz: ZoneInfo,
+    house_cusps: list[dict] | None,
+) -> list[dict]:
     windows = []
-    for group in _group(segments, _LOOP_GAP_DAYS.get(body, _DEFAULT_LOOP_GAP_DAYS)):
+    for group in aspect_groups(body, point, angle, grid, series):
         start_jd, end_jd = group[0]["start_jd"], group[-1]["end_jd"]
         start_day, end_day = _local_date(start_jd, tz), _local_date(end_jd, tz)
         if end_day < year[0] or start_day > year[1]:
             continue
-        passes = [p for seg in group for p in seg["passes"]]
+        passes = [p for seg in group for p in _dated_passes(body, seg["passes"], tz, house_cusps)]
         if body == "TrueNode" and passes:
             passes = _one_node_pass_per_burst(passes)
         window = {
