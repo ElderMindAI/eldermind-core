@@ -6,7 +6,8 @@ balance, the full Mahadasha sequence with Antardashas, and the period active
 on a chosen reference date (used to feed Module 9 — the Life Timeline).
 """
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from itertools import cycle
 from typing import Final
 
 from eldermind_core.core.config import NAKSHATRA_DEGREES
@@ -163,41 +164,51 @@ def compute_avakahada_chakra(nakshatra_name: str, moon_sign: str) -> dict:
     }
 
 
-def _years_to_delta(years: float) -> timedelta:
-    """Convert a Dasha duration in years into a calendar timedelta."""
-    return timedelta(days=years * DAYS_PER_YEAR)
-
-
 def _order_from(lord: str) -> list[str]:
     """Return the Vimshottari lord order cycled to start at ``lord``."""
     start = VIMSHOTTARI_ORDER.index(lord)
     return [VIMSHOTTARI_ORDER[(start + i) % 9] for i in range(9)]
 
 
-def _build_antardashas(
-    maha_lord: str, maha_start: date, maha_years: float
-) -> list[dict]:
-    """Build the Antardasha (sub-period) sequence within a Mahadasha.
+def birth_period(moon_sidereal_longitude: float) -> tuple[int, float]:
+    """The nakshatra of the natal Moon (0..26) and how many years of its lord's period are over at birth."""
+    normalized = moon_sidereal_longitude % 360.0
+    index = int(normalized // NAKSHATRA_DEGREES) % 27
+    whole = VIMSHOTTARI_YEARS[VIMSHOTTARI_ORDER[index % 9]]
+    return index, (normalized % NAKSHATRA_DEGREES) / NAKSHATRA_DEGREES * whole
 
-    Each Antardasha is proportional: its length equals the Mahadasha length
-    scaled by the sub-lord's share of the 120-year cycle.
 
-    Args:
-        maha_lord: Ruling planet of the Mahadasha.
-        maha_start: Start date of the (full) Mahadasha.
-        maha_years: Full length of the Mahadasha in years.
+def dasha_course(lord: str, elapsed_years: float, lifespan_years: float = 100.0) -> list[dict]:
+    """The Mahadashas that begin up to `lifespan_years` after the birth, each with its nine Antardashas.
 
-    Returns:
-        List of Antardasha dictionaries with lord, start and end dates.
+    Everything is in Dasha years from the beginning of the period the birth fell
+    in, so the birth itself stands at `elapsed_years`. There are no dates here:
+    `dasha_date` turns a year into one, once, at the very end. Adding each period
+    to the date of the one before drops a part of a day at every step. The report
+    did that until 1.4.3: its Mahadashas began up to four days early, its
+    Antardashas up to nine, and days were missing before the next Mahadasha.
     """
-    antardashas: list[dict] = []
-    cursor = maha_start
-    for sub_lord in _order_from(maha_lord):
-        sub_years = maha_years * (VIMSHOTTARI_YEARS[sub_lord] / VIMSHOTTARI_TOTAL_YEARS)
-        sub_end = cursor + _years_to_delta(sub_years)
-        antardashas.append({"lord": sub_lord, "start": cursor, "end": sub_end})
-        cursor = sub_end
-    return antardashas
+    course: list[dict] = []
+    begins = 0.0
+    for maha in cycle(_order_from(lord)):
+        if begins - elapsed_years >= lifespan_years:
+            break
+        years = VIMSHOTTARI_YEARS[maha]
+        antardashas, at = [], begins
+        for antar in _order_from(maha):
+            until = at + years * VIMSHOTTARI_YEARS[antar] / VIMSHOTTARI_TOTAL_YEARS
+            antardashas.append({"lord": antar, "begins": at, "ends": until})
+            at = until
+        antardashas[-1]["ends"] = begins + years
+        course.append({"lord": maha, "begins": begins, "ends": begins + years, "antardashas": antardashas})
+        begins += years
+    return course
+
+
+def dasha_date(birth: datetime, years: float) -> date:
+    """The date `years` Dasha years after the moment of `birth`, on the calendar of its time zone."""
+    moment = birth.astimezone(timezone.utc) + timedelta(days=years * DAYS_PER_YEAR)
+    return moment.astimezone(birth.tzinfo).date()
 
 
 def compute_vimshottari_dasha(
@@ -211,78 +222,44 @@ def compute_vimshottari_dasha(
 
     Args:
         moon_sidereal_longitude: Sidereal (Lahiri) longitude of the Moon in degrees.
-        birth_dt: Birth moment (used only for its calendar date).
-        reference_date: Date at which to report the active period. Defaults to today.
+        birth_dt: Moment of birth with its time zone. The dates are the ones of
+            that zone: pass the clock of the birth place, not UTC.
+        reference_date: Date at which to report the active period. Defaults to
+            today; a date before the birth counts as the day of birth.
         lifespan_years: How far ahead to project the Mahadasha sequence.
 
     Returns:
-        Dictionary matching the ``VimshottariDasha`` schema.
+        Dictionary matching the ``VimshottariDasha`` schema. What ended before the
+        birth is left out, and the period under way at birth starts on that day.
     """
-    reference_date = resolve_reference_date(reference_date)
-
+    if birth_dt.tzinfo is None:
+        raise ValueError("the birth needs a time zone")
     birth_date = birth_dt.date()
-    normalized = moon_sidereal_longitude % 360.0
-
-    nak_index = int(normalized // NAKSHATRA_DEGREES) % 27
-    nak_start = nak_index * NAKSHATRA_DEGREES
-    fraction_elapsed = (normalized - nak_start) / NAKSHATRA_DEGREES
-
-    moon_nakshatra = NAKSHATRA_NAMES[nak_index]
+    nak_index, elapsed = birth_period(moon_sidereal_longitude)
     birth_lord = VIMSHOTTARI_ORDER[nak_index % 9]
-    birth_lord_full_years = VIMSHOTTARI_YEARS[birth_lord]
-    balance_years = (1.0 - fraction_elapsed) * birth_lord_full_years
+    # Not `whole - elapsed`: the fourth decimal is often a tie, and the same sum in
+    # another order would move it.
+    fraction_elapsed = (moon_sidereal_longitude % 360.0 - nak_index * NAKSHATRA_DEGREES) / NAKSHATRA_DEGREES
+    balance_years = (1.0 - fraction_elapsed) * VIMSHOTTARI_YEARS[birth_lord]
 
-    # Virtual start of the birth Mahadasha (before birth), so Antardashas align.
-    elapsed_years = fraction_elapsed * birth_lord_full_years
-    virtual_maha_start = birth_date - _years_to_delta(elapsed_years)
+    def dated(period: dict) -> dict:
+        start, end = (dasha_date(birth_dt, period[edge] - elapsed) for edge in ("begins", "ends"))
+        return {"lord": period["lord"], "start": start, "end": end}
 
-    # Build the Mahadasha sequence from the birth lord until the lifespan is covered.
-    mahadashas: list[dict] = []
-    cursor = virtual_maha_start
-    lord_cycle = _order_from(birth_lord)
-    horizon = birth_date + _years_to_delta(lifespan_years)
-    i = 0
-    while cursor < horizon:
-        lord = lord_cycle[i % 9]
-        maha_years = VIMSHOTTARI_YEARS[lord]
-        maha_end = cursor + _years_to_delta(maha_years)
-        mahadashas.append(
-            {
-                "lord": lord,
-                "start": cursor,
-                "end": maha_end,
-                "antardashas": _build_antardashas(lord, cursor, maha_years),
-            }
-        )
-        cursor = maha_end
-        i += 1
-
-    # Timeline for output: clip the first Mahadasha to the birth date and drop
-    # Antardashas that ended before birth (they belong to previous incarnation cycle).
-    timeline: list[dict] = []
-    for index, maha in enumerate(mahadashas):
-        entry = {
-            "lord": maha["lord"],
-            "start": max(maha["start"], birth_date) if index == 0 else maha["start"],
-            "end": maha["end"],
-            "antardashas": [
-                a for a in maha["antardashas"]
-                if index != 0 or a["end"] > birth_date
-            ],
-        }
-        timeline.append(entry)
-
-    # Active period on the reference date.
-    current = _find_current(mahadashas, reference_date)
+    timeline = [
+        {**dated(maha), "antardashas": [dated(a) for a in maha["antardashas"] if a["ends"] > elapsed]}
+        for maha in dasha_course(birth_lord, elapsed, lifespan_years)
+    ]
+    timeline[0]["start"] = timeline[0]["antardashas"][0]["start"] = birth_date
 
     return {
-        "moon_nakshatra": moon_nakshatra,
+        "moon_nakshatra": NAKSHATRA_NAMES[nak_index],
         "moon_nakshatra_lord": birth_lord,
         "balance_at_birth": {
             "lord": birth_lord,
             "years_remaining": round(balance_years, 4),
         },
-        "current": current,
+        "current": _find_current(timeline, max(resolve_reference_date(reference_date), birth_date)),
         "timeline": timeline,
     }
 

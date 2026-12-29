@@ -1096,7 +1096,8 @@ def compute_vedic_chart(
         jd_ut: Julian Day in Universal Time.
         latitude: Geographic latitude in decimal degrees.
         longitude: Geographic longitude in decimal degrees (positive east).
-        birth_dt: Birth moment (UTC), required for the Vimshottari Dasha timeline.
+        birth_dt: Birth moment on the clock of the birth place (with its time zone),
+            required for the Vimshottari Dasha: its dates are the ones of that zone.
         reference_date: Date at which the active Dasha is reported (defaults to today).
 
     Returns:
@@ -1143,7 +1144,7 @@ def compute_vedic_chart(
     sade_sati = compute_sade_sati(
         moon_sign=moon_data["sign"],
         reference_date=reference_date,
-        birth_date=birth_dt.date(),
+        birth_date=birth_dt.astimezone(ZoneInfo("UTC")).date(),  # its windows are dated in UT
     )
     avakahada = compute_avakahada_chakra(
         nakshatra_name=vimshottari_dasha["moon_nakshatra"],

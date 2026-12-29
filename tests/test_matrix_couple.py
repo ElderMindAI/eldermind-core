@@ -13,6 +13,7 @@ import pytest
 
 from eldermind_core.services.matrix_destiny import (
     CHAKRA_ORDER,
+    DIAGONAL_VERTICES,
     OCTAGRAM_ORDER,
     TAROT_ARCANA,
     compute_couple_matrix,
@@ -88,6 +89,9 @@ def test_couple_matches_the_author_first_pair() -> None:
     assert [octagram[key]["value"] for key in OCTAGRAM_ORDER] == [9, 5, 14, 7, 11, 9, 16, 7]
     straight = {key: (octagram[key]["in1"], octagram[key]["in2"]) for key in ("top", "left", "bottom", "right")}
     assert straight == {"top": (6, 10), "left": (14, 5), "bottom": (10, 12), "right": (18, 7)}
+    diagonal = {key: (octagram[key]["in1"], octagram[key]["in2"]) for key in DIAGONAL_VERTICES}
+    assert diagonal == {"top_left": (20, 15), "top_right": (6, 17), "bottom_right": (10, 19), "bottom_left": (6, 17)}
+    assert couple["ancestral_center"]["value"] == 19  # 6 + 13, not the 10 of the couple's corners
     assert couple["heart_points"] == {"left": 10, "top": 15}
     assert couple["love_money"] == {"love": 13, "mid": 19, "money": 17}
     assert _destinies(couple)[2] == 5
@@ -103,6 +107,10 @@ def test_couple_matches_the_author_second_pair() -> None:
     """The center is 22 (11 + 11), not the 13 a chart rebuilt from the corners gives."""
     couple = compute_couple_matrix(DATE_2, DATE_3)
     assert couple["core"] == {"top": 19, "left": 16, "right": 12, "bottom": 11, "center": 22}
+    octagram = couple["octagram"]
+    diagonal = {key: (octagram[key]["in1"], octagram[key]["in2"]) for key in DIAGONAL_VERTICES}
+    assert diagonal == {"top_left": (15, 7), "top_right": (7, 21), "bottom_right": (9, 13), "bottom_left": (8, 17)}
+    assert couple["ancestral_center"]["value"] == 17
     assert couple["heart_points"] == {"left": 15, "top": 9}
     assert couple["love_money"] == {"love": 10, "mid": 4, "money": 11}
     assert couple["lines"]["karmic_tail"] == [11, 6, 8]

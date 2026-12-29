@@ -1345,7 +1345,7 @@
         "calendar_year": 2018,
         "label": "30",
         "level": 0,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2018-03-15"
       },
       {
@@ -1417,7 +1417,7 @@
         "calendar_year": 2028,
         "label": "40",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2028-03-15"
       },
       {
@@ -1480,7 +1480,7 @@
         "calendar_year": 2036,
         "label": "48–49",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2036-12-15"
       },
       {
@@ -1498,7 +1498,7 @@
         "calendar_year": 2039,
         "label": "51–52",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2039-06-15"
       },
       {
@@ -1561,7 +1561,7 @@
         "calendar_year": 2048,
         "label": "60",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2048-03-15"
       },
       {
@@ -1570,7 +1570,7 @@
         "calendar_year": 2049,
         "label": "61–62",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2049-06-15"
       },
       {
@@ -1687,7 +1687,7 @@
         "calendar_year": 2065,
         "label": "77–78",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2065-09-15"
       },
       {
@@ -1700,6 +1700,10 @@
         "start_date": "2066-12-15"
       }
     ],
+    "ancestral_center": {
+      "name": "Hierofant",
+      "value": 5
+    },
     "chakras": {
       "rows": [
         {
@@ -1759,10 +1763,10 @@
       "top": 3
     },
     "core_names": {
-      "bottom": "Siła",
+      "bottom": "Sprawiedliwość",
       "center": "Rydwan",
       "left": "Diabeł",
-      "right": "Siła",
+      "right": "Sprawiedliwość",
       "top": "Cesarzowa"
     },
     "current_point": {
@@ -1795,11 +1799,11 @@
         "value": 16
       },
       "planetary": {
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "sky": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "social": {
@@ -1856,18 +1860,18 @@
       "bottom": {
         "in1": 5,
         "in2": 15,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "bottom_left": {
-        "in1": 17,
-        "in2": 12,
+        "in1": 15,
+        "in2": 10,
         "name": "Hierofant",
         "value": 5
       },
       "bottom_right": {
-        "in1": 21,
-        "in2": 5,
+        "in1": 10,
+        "in2": 21,
         "name": "Wieża",
         "value": 16
       },
@@ -1884,7 +1888,7 @@
       "right": {
         "in1": 5,
         "in2": 15,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "top": {
@@ -1894,15 +1898,15 @@
         "value": 3
       },
       "top_left": {
-        "in1": 7,
-        "in2": 7,
+        "in1": 5,
+        "in2": 5,
         "name": "Księżyc",
         "value": 18
       },
       "top_right": {
-        "in1": 11,
-        "in2": 18,
-        "name": "Sprawiedliwość",
+        "in1": 9,
+        "in2": 16,
+        "name": "Siła",
         "value": 11
       }
     },
@@ -1917,12 +1921,12 @@
           "vertex": "top"
         },
         "30": {
-          "arcana_name": "Sprawiedliwość",
+          "arcana_name": "Siła",
           "arcana_number": 11,
           "vertex": "top_right"
         },
         "40": {
-          "arcana_name": "Siła",
+          "arcana_name": "Sprawiedliwość",
           "arcana_number": 8,
           "vertex": "right"
         },
@@ -1932,7 +1936,7 @@
           "vertex": "bottom_right"
         },
         "60": {
-          "arcana_name": "Siła",
+          "arcana_name": "Sprawiedliwość",
           "arcana_number": 8,
           "vertex": "bottom"
         }
@@ -1941,7 +1945,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.1",
+    "engine_version": "1.4.4",
     "errors": [],
     "julian_day_ut": 2447236.48958333,
     "reference_date": "2026-07-31",
@@ -2769,14 +2773,14 @@
       "current": {
         "antardashas": [
           {
-            "end": "2027-05-07",
+            "end": "2027-05-09",
             "lord": "Saturn",
-            "start": "2024-05-04"
+            "start": "2024-05-05"
           }
         ],
-        "end": "2043-05-04",
+        "end": "2043-05-06",
         "lord": "Saturn",
-        "start": "2024-05-04"
+        "start": "2024-05-05"
       },
       "moon_nakshatra": "Dhanishta",
       "moon_nakshatra_lord": "Mars",
@@ -2784,24 +2788,24 @@
         {
           "antardashas": [
             {
-              "end": "1988-03-27",
+              "end": "1988-03-29",
               "lord": "Ketu",
-              "start": "1987-10-30"
+              "start": "1988-03-15"
             },
             {
-              "end": "1989-05-27",
+              "end": "1989-05-30",
               "lord": "Venus",
-              "start": "1988-03-27"
+              "start": "1988-03-29"
             },
             {
-              "end": "1989-10-01",
+              "end": "1989-10-04",
               "lord": "Sun",
-              "start": "1989-05-27"
+              "start": "1989-05-30"
             },
             {
-              "end": "1990-05-02",
+              "end": "1990-05-05",
               "lord": "Moon",
-              "start": "1989-10-01"
+              "start": "1989-10-04"
             }
           ],
           "end": "1990-05-05",
@@ -2811,366 +2815,366 @@
         {
           "antardashas": [
             {
-              "end": "1993-01-15",
+              "end": "1993-01-16",
               "lord": "Rahu",
               "start": "1990-05-05"
             },
             {
-              "end": "1995-06-10",
+              "end": "1995-06-11",
               "lord": "Jupiter",
-              "start": "1993-01-15"
+              "start": "1993-01-16"
             },
             {
-              "end": "1998-04-15",
+              "end": "1998-04-17",
               "lord": "Saturn",
-              "start": "1995-06-10"
+              "start": "1995-06-11"
             },
             {
-              "end": "2000-11-01",
+              "end": "2000-11-04",
               "lord": "Mercury",
-              "start": "1998-04-15"
+              "start": "1998-04-17"
             },
             {
-              "end": "2001-11-19",
+              "end": "2001-11-22",
               "lord": "Ketu",
-              "start": "2000-11-01"
+              "start": "2000-11-04"
             },
             {
-              "end": "2004-11-18",
+              "end": "2004-11-22",
               "lord": "Venus",
-              "start": "2001-11-19"
+              "start": "2001-11-22"
             },
             {
-              "end": "2005-10-12",
+              "end": "2005-10-17",
               "lord": "Sun",
-              "start": "2004-11-18"
+              "start": "2004-11-22"
             },
             {
-              "end": "2007-04-12",
+              "end": "2007-04-17",
               "lord": "Moon",
-              "start": "2005-10-12"
+              "start": "2005-10-17"
             },
             {
-              "end": "2008-04-29",
+              "end": "2008-05-05",
               "lord": "Mars",
-              "start": "2007-04-12"
+              "start": "2007-04-17"
             }
           ],
-          "end": "2008-05-04",
+          "end": "2008-05-05",
           "lord": "Rahu",
           "start": "1990-05-05"
         },
         {
           "antardashas": [
             {
-              "end": "2010-06-22",
+              "end": "2010-06-23",
               "lord": "Jupiter",
-              "start": "2008-05-04"
+              "start": "2008-05-05"
             },
             {
-              "end": "2013-01-02",
+              "end": "2013-01-03",
               "lord": "Saturn",
-              "start": "2010-06-22"
+              "start": "2010-06-23"
             },
             {
-              "end": "2015-04-09",
+              "end": "2015-04-11",
               "lord": "Mercury",
-              "start": "2013-01-02"
+              "start": "2013-01-03"
             },
             {
-              "end": "2016-03-14",
+              "end": "2016-03-17",
               "lord": "Ketu",
-              "start": "2015-04-09"
+              "start": "2015-04-11"
             },
             {
-              "end": "2018-11-13",
+              "end": "2018-11-16",
               "lord": "Venus",
-              "start": "2016-03-14"
+              "start": "2016-03-17"
             },
             {
-              "end": "2019-09-01",
+              "end": "2019-09-04",
               "lord": "Sun",
-              "start": "2018-11-13"
+              "start": "2018-11-16"
             },
             {
-              "end": "2020-12-31",
+              "end": "2021-01-03",
               "lord": "Moon",
-              "start": "2019-09-01"
+              "start": "2019-09-04"
             },
             {
-              "end": "2021-12-06",
+              "end": "2021-12-10",
               "lord": "Mars",
-              "start": "2020-12-31"
+              "start": "2021-01-03"
             },
             {
-              "end": "2024-04-30",
+              "end": "2024-05-05",
               "lord": "Rahu",
-              "start": "2021-12-06"
+              "start": "2021-12-10"
             }
           ],
-          "end": "2024-05-04",
+          "end": "2024-05-05",
           "lord": "Jupiter",
-          "start": "2008-05-04"
+          "start": "2008-05-05"
         },
         {
           "antardashas": [
             {
-              "end": "2027-05-07",
+              "end": "2027-05-09",
               "lord": "Saturn",
-              "start": "2024-05-04"
+              "start": "2024-05-05"
             },
             {
-              "end": "2030-01-14",
+              "end": "2030-01-16",
               "lord": "Mercury",
-              "start": "2027-05-07"
+              "start": "2027-05-09"
             },
             {
-              "end": "2031-02-22",
+              "end": "2031-02-25",
               "lord": "Ketu",
-              "start": "2030-01-14"
+              "start": "2030-01-16"
             },
             {
-              "end": "2034-04-23",
+              "end": "2034-04-26",
               "lord": "Venus",
-              "start": "2031-02-22"
+              "start": "2031-02-25"
             },
             {
-              "end": "2035-04-04",
+              "end": "2035-04-08",
               "lord": "Sun",
-              "start": "2034-04-23"
+              "start": "2034-04-26"
             },
             {
-              "end": "2036-11-02",
+              "end": "2036-11-07",
               "lord": "Moon",
-              "start": "2035-04-04"
+              "start": "2035-04-08"
             },
             {
-              "end": "2037-12-11",
+              "end": "2037-12-16",
               "lord": "Mars",
-              "start": "2036-11-02"
+              "start": "2036-11-07"
             },
             {
-              "end": "2040-10-16",
+              "end": "2040-10-22",
               "lord": "Rahu",
-              "start": "2037-12-11"
+              "start": "2037-12-16"
             },
             {
-              "end": "2043-04-29",
+              "end": "2043-05-06",
               "lord": "Jupiter",
-              "start": "2040-10-16"
+              "start": "2040-10-22"
             }
           ],
-          "end": "2043-05-04",
+          "end": "2043-05-06",
           "lord": "Saturn",
-          "start": "2024-05-04"
+          "start": "2024-05-05"
         },
         {
           "antardashas": [
             {
-              "end": "2045-09-29",
+              "end": "2045-10-01",
               "lord": "Mercury",
-              "start": "2043-05-04"
+              "start": "2043-05-06"
             },
             {
-              "end": "2046-09-26",
+              "end": "2046-09-29",
               "lord": "Ketu",
-              "start": "2045-09-29"
+              "start": "2045-10-01"
             },
             {
-              "end": "2049-07-26",
+              "end": "2049-07-29",
               "lord": "Venus",
-              "start": "2046-09-26"
+              "start": "2046-09-29"
             },
             {
-              "end": "2050-06-01",
+              "end": "2050-06-05",
               "lord": "Sun",
-              "start": "2049-07-26"
+              "start": "2049-07-29"
             },
             {
-              "end": "2051-10-31",
+              "end": "2051-11-04",
               "lord": "Moon",
-              "start": "2050-06-01"
+              "start": "2050-06-05"
             },
             {
-              "end": "2052-10-27",
+              "end": "2052-11-01",
               "lord": "Mars",
-              "start": "2051-10-31"
+              "start": "2051-11-04"
             },
             {
-              "end": "2055-05-16",
+              "end": "2055-05-21",
               "lord": "Rahu",
-              "start": "2052-10-27"
+              "start": "2052-11-01"
             },
             {
-              "end": "2057-08-20",
+              "end": "2057-08-26",
               "lord": "Jupiter",
-              "start": "2055-05-16"
+              "start": "2055-05-21"
             },
             {
-              "end": "2060-04-29",
+              "end": "2060-05-05",
               "lord": "Saturn",
-              "start": "2057-08-20"
+              "start": "2057-08-26"
             }
           ],
-          "end": "2060-05-03",
+          "end": "2060-05-05",
           "lord": "Mercury",
-          "start": "2043-05-04"
+          "start": "2043-05-06"
         },
         {
           "antardashas": [
             {
-              "end": "2060-09-29",
+              "end": "2060-10-01",
               "lord": "Ketu",
-              "start": "2060-05-03"
+              "start": "2060-05-05"
             },
             {
-              "end": "2061-11-29",
+              "end": "2061-12-01",
               "lord": "Venus",
-              "start": "2060-09-29"
+              "start": "2060-10-01"
             },
             {
-              "end": "2062-04-05",
+              "end": "2062-04-08",
               "lord": "Sun",
-              "start": "2061-11-29"
+              "start": "2061-12-01"
             },
             {
-              "end": "2062-11-04",
+              "end": "2062-11-07",
               "lord": "Moon",
-              "start": "2062-04-05"
+              "start": "2062-04-08"
             },
             {
-              "end": "2063-04-02",
+              "end": "2063-04-05",
               "lord": "Mars",
-              "start": "2062-11-04"
+              "start": "2062-11-07"
             },
             {
-              "end": "2064-04-19",
+              "end": "2064-04-23",
               "lord": "Rahu",
-              "start": "2063-04-02"
+              "start": "2063-04-05"
             },
             {
-              "end": "2065-03-25",
+              "end": "2065-03-30",
               "lord": "Jupiter",
-              "start": "2064-04-19"
+              "start": "2064-04-23"
             },
             {
-              "end": "2066-05-03",
+              "end": "2066-05-08",
               "lord": "Saturn",
-              "start": "2065-03-25"
+              "start": "2065-03-30"
             },
             {
-              "end": "2067-04-30",
+              "end": "2067-05-06",
               "lord": "Mercury",
-              "start": "2066-05-03"
+              "start": "2066-05-08"
             }
           ],
-          "end": "2067-05-03",
+          "end": "2067-05-06",
           "lord": "Ketu",
-          "start": "2060-05-03"
+          "start": "2060-05-05"
         },
         {
           "antardashas": [
             {
-              "end": "2070-09-01",
+              "end": "2070-09-04",
               "lord": "Venus",
-              "start": "2067-05-03"
+              "start": "2067-05-06"
             },
             {
-              "end": "2071-09-01",
+              "end": "2071-09-04",
               "lord": "Sun",
-              "start": "2070-09-01"
+              "start": "2070-09-04"
             },
             {
-              "end": "2073-05-01",
+              "end": "2073-05-05",
               "lord": "Moon",
-              "start": "2071-09-01"
+              "start": "2071-09-04"
             },
             {
-              "end": "2074-07-01",
+              "end": "2074-07-05",
               "lord": "Mars",
-              "start": "2073-05-01"
+              "start": "2073-05-05"
             },
             {
-              "end": "2077-06-30",
+              "end": "2077-07-05",
               "lord": "Rahu",
-              "start": "2074-07-01"
+              "start": "2074-07-05"
             },
             {
-              "end": "2080-02-29",
+              "end": "2080-03-05",
               "lord": "Jupiter",
-              "start": "2077-06-30"
+              "start": "2077-07-05"
             },
             {
-              "end": "2083-04-30",
+              "end": "2083-05-06",
               "lord": "Saturn",
-              "start": "2080-02-29"
+              "start": "2080-03-05"
             },
             {
-              "end": "2086-02-27",
+              "end": "2086-03-06",
               "lord": "Mercury",
-              "start": "2083-04-30"
+              "start": "2083-05-06"
             },
             {
-              "end": "2087-04-29",
+              "end": "2087-05-06",
               "lord": "Ketu",
-              "start": "2086-02-27"
+              "start": "2086-03-06"
             }
           ],
-          "end": "2087-05-03",
+          "end": "2087-05-06",
           "lord": "Venus",
-          "start": "2067-05-03"
+          "start": "2067-05-06"
         },
         {
           "antardashas": [
             {
-              "end": "2087-08-20",
+              "end": "2087-08-23",
               "lord": "Sun",
-              "start": "2087-05-03"
+              "start": "2087-05-06"
             },
             {
-              "end": "2088-02-18",
+              "end": "2088-02-22",
               "lord": "Moon",
-              "start": "2087-08-20"
+              "start": "2087-08-23"
             },
             {
-              "end": "2088-06-24",
+              "end": "2088-06-29",
               "lord": "Mars",
-              "start": "2088-02-18"
+              "start": "2088-02-22"
             },
             {
-              "end": "2089-05-18",
+              "end": "2089-05-23",
               "lord": "Rahu",
-              "start": "2088-06-24"
+              "start": "2088-06-29"
             },
             {
-              "end": "2090-03-06",
+              "end": "2090-03-12",
               "lord": "Jupiter",
-              "start": "2089-05-18"
+              "start": "2089-05-23"
             },
             {
-              "end": "2091-02-15",
+              "end": "2091-02-22",
               "lord": "Saturn",
-              "start": "2090-03-06"
+              "start": "2090-03-12"
             },
             {
-              "end": "2091-12-22",
+              "end": "2091-12-29",
               "lord": "Mercury",
-              "start": "2091-02-15"
+              "start": "2091-02-22"
             },
             {
-              "end": "2092-04-27",
+              "end": "2092-05-05",
               "lord": "Ketu",
-              "start": "2091-12-22"
+              "start": "2091-12-29"
             },
             {
-              "end": "2093-04-27",
+              "end": "2093-05-05",
               "lord": "Venus",
-              "start": "2092-04-27"
+              "start": "2092-05-05"
             }
           ],
-          "end": "2093-05-02",
+          "end": "2093-05-05",
           "lord": "Sun",
-          "start": "2087-05-03"
+          "start": "2087-05-06"
         }
       ]
     },

@@ -2,13 +2,16 @@
 
 Control values were read off two independent reference charts and checked
 point by point (56/56 for the first date). The dates are used bare — no
-names belong in this public repository.
+names belong in this public repository. The exception is the inner points of
+the diagonal rays: those charts count them from the center, the engine since
+1.4.2 from the ancestral center, as the author of the method does.
 """
 
 from datetime import date
 
 import pytest
 
+from eldermind_core.core.decan_constants import MAJOR_ARCANA
 from eldermind_core.services.matrix_destiny import (
     TAROT_ARCANA,
     compute_matrix_of_destiny,
@@ -51,9 +54,39 @@ def test_octagram_inner_points_date_a(chart_a: dict) -> None:
     inner = {key: (octagram[key]["in1"], octagram[key]["in2"]) for key in VERTICES}
     assert inner == {
         "left": (12, 11), "top": (10, 19), "right": (9, 5), "bottom": (20, 15),
-        "top_left": (3, 20), "top_right": (18, 14),
-        "bottom_right": (10, 19), "bottom_left": (22, 16),
+        "top_left": (4, 21), "top_right": (19, 15),
+        "bottom_right": (11, 20), "bottom_left": (5, 17),
     }
+    assert chart_a["ancestral_center"]["value"] == 11
+
+
+def test_justice_is_eight_and_strength_eleven_unlike_in_the_tarot_deck() -> None:
+    """The sources of the method against the cards of the Decan Card (VIII Strength, XI Justice)."""
+    assert (TAROT_ARCANA[8], TAROT_ARCANA[11]) == ("Sprawiedliwość", "Siła")
+    assert sorted(TAROT_ARCANA) == list(range(1, 23)) and len(set(TAROT_ARCANA.values())) == 22
+    deck = {number: name for number, name, *_ in MAJOR_ARCANA}
+    assert (deck[8], deck[11]) == ("Fortitude", "Justice")
+
+
+#: The author's own calculator (matricaladini.site), three invented dates.
+AUTHOR_DIAGONALS = [
+    (date(1984, 3, 17), 6, {"top_left": (10, 8), "top_right": (20, 13),
+                            "bottom_right": (8, 16), "bottom_left": (16, 11)}),
+    (date(1996, 11, 28), 13, {"top_left": (10, 7), "top_right": (22, 4),
+                              "bottom_right": (20, 3), "bottom_left": (8, 6)}),
+    (date(2003, 8, 6), 4, {"top_left": (5, 18), "top_right": (3, 17),
+                           "bottom_right": (16, 10), "bottom_left": (18, 11)}),
+]
+
+
+@pytest.mark.parametrize(("birth", "ancestral", "expected"), AUTHOR_DIAGONALS)
+def test_diagonal_rays_start_from_the_ancestral_center(
+    birth: date, ancestral: int, expected: dict[str, tuple[int, int]]
+) -> None:
+    chart = compute_matrix_of_destiny(birth, REFERENCE)
+    octagram = chart["octagram"]
+    assert {key: (octagram[key]["in1"], octagram[key]["in2"]) for key in expected} == expected
+    assert chart["ancestral_center"] == {"value": ancestral, "name": TAROT_ARCANA[ancestral]}
 
 
 def test_octagram_vertices_date_b(chart_b: dict) -> None:

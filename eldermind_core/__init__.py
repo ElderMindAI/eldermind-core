@@ -81,7 +81,7 @@ __version__ = "1.0.0"
 #: Also in 1.2.1 (2026-12-28, before any deploy): the year windows look at
 #: Mercury every 12 hours instead of every noon, so a conjunction that begins
 #: and ends between two noons is found (about 1 in 170 was lost).
-#: 1.3.0 is taken by the diagonals of the Matrix of Destiny (branch kalk/ma1).
+#: 1.3.0 was never released: the diagonals written under that number came in 1.4.2.
 #: 1.4.0 (2026-12-28): BaZi day and hour pillars from the true solar time of
 #: the birth place (UT, longitude, equation of time), the day changing at 23:00
 #: of that time; they followed the wall clock, summer hour included. Without a
@@ -94,6 +94,28 @@ __version__ = "1.0.0"
 #: 1.4.1 (2026-12-28): Avakahada Nadi of Purva Bhadrapada (Vata, was Pitta) and
 #: Uttara Bhadrapada (Pitta, was Kapha), the classical nine nakshatras to each
 #: nadi. Moves `nadi` for a Moon in one of these two, about 7% of births.
-ENGINE_VERSION = "1.4.1"
+#: 1.4.2 (2026-12-29): Matrix of Destiny — the inner points of the four
+#: diagonal rays (`octagram.top_left`, `top_right`, `bottom_right`,
+#: `bottom_left`: `in1` and `in2`) are counted from the ancestral center (the
+#: sum of the four diagonal vertices) instead of `center`, as the author of
+#: the method does. They move for 89.5% of birth dates. The ancestral center
+#: is a new field, `ancestral_center`. Vertices, straight rays, karmic tail,
+#: heart, love and money, destinies, chakras and the age ring are unchanged.
+#: 1.4.3 (2026-12-29): Matrix of Destiny — the names of two arcana change
+#: places: 8 is "Sprawiedliwość" (Justice) and 11 "Siła" (Strength), as in the
+#: sources of the method; they were the other way round. No number moves. The
+#: tarot deck of the Decan Card keeps VIII Strength and XI Justice
+#: (`decan_constants.py`): that is the numbering of the cards.
+#: 1.4.4 (2026-12-29): Vimshottari — the periods are counted from the moment
+#: of birth and turned into dates once, at the end, on the calendar of the birth
+#: place. Each one used to be added to the date of the one before, in UT, which
+#: dropped a part of a day at every step. Nearly all dates move later: ends of
+#: Mahadashas by up to 5 days, starts of Antardashas by up to 10; a few come a day
+#: or two earlier. The 3-5 days without an Antardasha before the end of every
+#: Mahadasha are gone. The Antardasha under way at birth, and `current` while it
+#: is in the first Mahadasha, start on the birth date instead of before it. Lords,
+#: their order and `years_remaining` do not move. The calculator (`vedic_chart`)
+#: counted like this from the start; both now use `dasha_course`.
+ENGINE_VERSION = "1.4.4"
 
 __all__ = ["ENGINE_VERSION", "__version__"]
