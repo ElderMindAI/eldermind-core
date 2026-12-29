@@ -2,10 +2,10 @@
 
 `ephemeris.compute_vedic_chart` serves the report. This module gives the
 calculator what the report does not have: when the Moon entered and leaves its
-nakshatra, what changes within minutes of the birth, Dasha dates counted from
-the moment of birth, and a day without a known hour. The positions, nakshatras,
-yogas, karakas and Sade-Sati windows are those of the report, from the same
-functions; Lahiri ayanamsa, whole-sign houses, the true node.
+nakshatra, what changes within minutes of the birth, and a day without a known
+hour. The positions, nakshatras, Dasha periods, yogas, karakas and Sade-Sati
+windows are those of the report, from the same functions; Lahiri ayanamsa,
+whole-sign houses, the true node.
 
 Rules that hold everywhere below:
 
@@ -49,9 +49,10 @@ from eldermind_core.services.vedic_dasha import (
     NAKSHATRA_YONI,
     SIGN_VARNA,
     VIMSHOTTARI_ORDER,
-    VIMSHOTTARI_TOTAL_YEARS,
     VIMSHOTTARI_YEARS,
-    _order_from,
+    birth_period,
+    dasha_course,
+    dasha_date,
 )
 from eldermind_core.services.vedic_yogas import (
     CHARA_KARAKAS,
@@ -218,19 +219,17 @@ def _dasha(ends: list[tuple[datetime, float]], born: dict | None, speed: float |
     known. A later birth is further in the nakshatra, so all its periods come
     earlier: every date has a ``first`` and a ``last``.
 
-    The periods are counted from the moment of birth and only then turned into
-    dates of the local calendar. `compute_vimshottari_dasha` drops the hours at
-    every step, which puts its Antardashas up to nine days earlier.
+    The periods and their dates come from the functions the report uses
+    (`dasha_course`, `dasha_date`), so both give the same ones.
     """
-    zone = ends[0][0].tzinfo
-    lord = VIMSHOTTARI_ORDER[int(ends[0][1] // NAKSHATRA_DEGREES) % 9]
+    nakshatra = birth_period(ends[0][1])[0]
+    lord = VIMSHOTTARI_ORDER[nakshatra % 9]
     whole = VIMSHOTTARI_YEARS[lord]
-    elapsed = [(moon % NAKSHATRA_DEGREES) / NAKSHATRA_DEGREES * whole for _, moon in ends]
+    elapsed = [birth_period(moon)[1] for _, moon in ends]
 
     def day_of(years: float, end: int) -> date:
         """The date `years` after the beginning of the period the birth fell in."""
-        moment = ends[end][0].astimezone(timezone.utc) + timedelta(days=(years - elapsed[end]) * DAYS_PER_YEAR)
-        return moment.astimezone(zone).date()
+        return dasha_date(ends[end][0], years - elapsed[end])
 
     def span(years: float) -> dict:
         dates = sorted(day_of(years, end) for end in (0, 1))
@@ -239,39 +238,31 @@ def _dasha(ends: list[tuple[datetime, float]], born: dict | None, speed: float |
     birth = ends[0][0].date()
     known = ends[0] == ends[1]
     periods = []
-    begins = 0.0
-    for maha in _order_from(lord):
-        if begins - max(elapsed) >= _DASHA_YEARS:
-            break
-        years = VIMSHOTTARI_YEARS[maha]
+    for maha in dasha_course(lord, max(elapsed), _DASHA_YEARS):
         antardashas = None
         if known:
-            antardashas, at = [], begins
-            for antar in _order_from(maha):
-                until = at + years * VIMSHOTTARI_YEARS[antar] / VIMSHOTTARI_TOTAL_YEARS
-                # What ended before the birth is no part of this life.
-                if until > elapsed[0]:
-                    antardashas.append(
-                        {
-                            "lord": antar,
-                            "start": max(day_of(at, 0), birth).isoformat(),
-                            "end": day_of(until, 0).isoformat(),
-                        }
-                    )
-                at = until
+            # What ended before the birth is no part of this life.
+            antardashas = [
+                {
+                    "lord": antar["lord"],
+                    "start": max(day_of(antar["begins"], 0), birth).isoformat(),
+                    "end": day_of(antar["ends"], 0).isoformat(),
+                }
+                for antar in maha["antardashas"]
+                if antar["ends"] > elapsed[0]
+            ]
         periods.append(
             {
-                "lord": maha,
-                "start": span(begins) if periods else {"first": birth.isoformat(), "last": birth.isoformat()},
-                "end": span(begins + years),
+                "lord": maha["lord"],
+                "start": span(maha["begins"]) if periods else {"first": birth.isoformat(), "last": birth.isoformat()},
+                "end": span(maha["ends"]),
                 "antardashas": antardashas,
             }
         )
-        begins += years
     left = sorted(round(whole - part, 2) for part in elapsed)
     return {
         "born": born,
-        "nakshatra": NAKSHATRA_NAMES[int(ends[0][1] // NAKSHATRA_DEGREES)],
+        "nakshatra": NAKSHATRA_NAMES[nakshatra],
         "lord": lord,
         "remaining_years": {"first": left[0], "last": left[1]},
         "days_per_minute": None

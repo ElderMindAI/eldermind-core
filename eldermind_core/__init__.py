@@ -106,6 +106,16 @@ __version__ = "1.0.0"
 #: sources of the method; they were the other way round. No number moves. The
 #: tarot deck of the Decan Card keeps VIII Strength and XI Justice
 #: (`decan_constants.py`): that is the numbering of the cards.
-ENGINE_VERSION = "1.4.3"
+#: 1.4.4 (2026-12-29): Vimshottari — the periods are counted from the moment
+#: of birth and turned into dates once, at the end, on the calendar of the birth
+#: place. Each one used to be added to the date of the one before, in UT, which
+#: dropped a part of a day at every step. Nearly all dates move later: ends of
+#: Mahadashas by up to 5 days, starts of Antardashas by up to 10; a few come a day
+#: or two earlier. The 3-5 days without an Antardasha before the end of every
+#: Mahadasha are gone. The Antardasha under way at birth, and `current` while it
+#: is in the first Mahadasha, start on the birth date instead of before it. Lords,
+#: their order and `years_remaining` do not move. The calculator (`vedic_chart`)
+#: counted like this from the start; both now use `dasha_course`.
+ENGINE_VERSION = "1.4.4"
 
 __all__ = ["ENGINE_VERSION", "__version__"]

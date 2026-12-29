@@ -224,7 +224,7 @@ def compute_profile(
             jd_ut=jd_ut,
             latitude=subject.latitude,
             longitude=subject.longitude,
-            birth_dt=utc_dt,
+            birth_dt=utc_dt.astimezone(_zone(subject.timezone)),
             reference_date=reference_date,
         )
 

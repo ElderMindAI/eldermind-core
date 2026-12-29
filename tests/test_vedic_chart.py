@@ -30,6 +30,7 @@ from eldermind_core.services.vedic_chart import (
     vedic_chart,
     vedic_day,
 )
+from eldermind_core.services.vedic_dasha import compute_vimshottari_dasha
 from eldermind_core.services.vedic_yogas import compute_yogas
 
 WARSAW = ("Europe/Warsaw", 52.2297, 21.0122)
@@ -55,7 +56,7 @@ def _some_births(count: int, seed: int) -> list[tuple[datetime, float, float]]:
 def _report(local: datetime, latitude: float, longitude: float) -> dict:
     utc = local.astimezone(timezone.utc)
     return compute_vedic_chart(
-        _utc_to_julian_day_ut(utc), latitude, longitude, birth_dt=utc, reference_date=date(2026, 7, 31)
+        _utc_to_julian_day_ut(utc), latitude, longitude, birth_dt=local, reference_date=date(2026, 7, 31)
     )
 
 
@@ -148,19 +149,58 @@ def test_an_answer_can_be_changed_without_spoiling_the_next_one() -> None:
 # --- the Dasha ---------------------------------------------------------------------------
 
 
-def test_the_dasha_is_the_one_of_the_report_but_for_the_days_it_drops() -> None:
-    """The report cuts the hours off at every step, so its dates come up to nine days early."""
+def _periods_of_the_report(whole: dict) -> list[tuple]:
+    return [
+        (p["lord"], p["start"], p["end"], [(a["lord"], a["start"], a["end"]) for a in p["antardashas"]])
+        for p in json.loads(json.dumps(whole["vimshottari_dasha"]["timeline"], default=date.isoformat))
+    ]
+
+
+def _periods_of_the_calculator(chart: dict) -> list[tuple]:
+    return [
+        (
+            p["lord"], p["start"]["first"], p["end"]["first"],
+            [(a["lord"], a["start"], a["end"]) for a in p["antardashas"]],
+        )  # fmt: skip
+        for p in chart["dasha"][0]["periods"]
+    ]
+
+
+def test_the_dasha_is_the_one_of_the_report() -> None:
+    """The same lords and the same dates, to the day, also for births near midnight."""
+    assert any(local.date() != local.astimezone(timezone.utc).date() for local, _, _ in BIRTHS)
     for chart, whole in map(_both, range(len(BIRTHS))):
         course, report = chart["dasha"][0], whole["vimshottari_dasha"]
         assert (course["nakshatra"], course["lord"]) == (report["moon_nakshatra"], report["moon_nakshatra_lord"])
         left = report["balance_at_birth"]["years_remaining"]
         assert course["remaining_years"]["first"] == pytest.approx(left, abs=0.006)
-        assert [p["lord"] for p in course["periods"]] == [p["lord"] for p in report["timeline"]]
-        for ours, theirs in list(zip(course["periods"], report["timeline"]))[1:]:
-            assert -1 <= (date.fromisoformat(ours["start"]["first"]) - theirs["start"]).days <= 5
-            assert [a["lord"] for a in ours["antardashas"]] == [a["lord"] for a in theirs["antardashas"]]
-            for a, b in zip(ours["antardashas"], theirs["antardashas"]):
-                assert -1 <= (date.fromisoformat(a["start"]) - b["start"]).days <= 10
+        assert _periods_of_the_calculator(chart) == _periods_of_the_report(whole)
+
+
+def test_the_report_always_knows_the_antardasha_of_the_day() -> None:
+    """`current` is the entry of the timeline the date falls in: no gap, no start before the birth."""
+    for (local, _, _), (_, whole) in zip(BIRTHS, map(_both, range(len(BIRTHS)))):
+        moon = next(p["longitude"] for p in whole["planets"] if p["name"] == "Moon")
+        timeline = whole["vimshottari_dasha"]["timeline"]
+        edges = [a[edge] for p in timeline for a in p["antardashas"] for edge in ("start", "end")][:-1]
+        for day in {local.date(), *(edge - timedelta(days=late) for edge in edges for late in (0, 1))}:
+            now = compute_vimshottari_dasha(moon, local, max(day, local.date()))["current"]
+            maha = next(p for p in timeline if p["lord"] == now["lord"])
+            assert (now["start"], now["end"]) == (maha["start"], maha["end"])
+            assert len(now["antardashas"]) == 1 and now["antardashas"][0] in maha["antardashas"]
+
+
+def test_the_dasha_of_the_report_needs_the_zone_and_keeps_to_the_life() -> None:
+    local = datetime(1988, 6, 21, 23, 40, tzinfo=ZoneInfo("Europe/Warsaw"))
+    with pytest.raises(ValueError):
+        compute_vimshottari_dasha(100.0, local.replace(tzinfo=None))
+    # Half an hour after midnight in Kolkata it is still the day before in UT.
+    early = datetime(1988, 6, 21, 0, 30, tzinfo=ZoneInfo("Asia/Kolkata"))
+    first = compute_vimshottari_dasha(100.0, early, date(1980, 1, 1))
+    assert first["timeline"][0]["start"] == first["timeline"][0]["antardashas"][0]["start"] == date(1988, 6, 21)
+    # A date before the birth is read as the day of birth.
+    assert first["current"] == compute_vimshottari_dasha(100.0, early, date(1988, 6, 21))["current"]
+    assert first["current"]["start"] == first["current"]["antardashas"][0]["start"] == date(1988, 6, 21)
 
 
 def test_the_dasha_has_no_gaps() -> None:
