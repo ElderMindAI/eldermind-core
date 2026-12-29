@@ -1345,7 +1345,7 @@
         "calendar_year": 2018,
         "label": "30",
         "level": 0,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2018-03-15"
       },
       {
@@ -1417,7 +1417,7 @@
         "calendar_year": 2028,
         "label": "40",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2028-03-15"
       },
       {
@@ -1480,7 +1480,7 @@
         "calendar_year": 2036,
         "label": "48–49",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2036-12-15"
       },
       {
@@ -1498,7 +1498,7 @@
         "calendar_year": 2039,
         "label": "51–52",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2039-06-15"
       },
       {
@@ -1561,7 +1561,7 @@
         "calendar_year": 2048,
         "label": "60",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2048-03-15"
       },
       {
@@ -1570,7 +1570,7 @@
         "calendar_year": 2049,
         "label": "61–62",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2049-06-15"
       },
       {
@@ -1687,7 +1687,7 @@
         "calendar_year": 2065,
         "label": "77–78",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2065-09-15"
       },
       {
@@ -1763,10 +1763,10 @@
       "top": 3
     },
     "core_names": {
-      "bottom": "Siła",
+      "bottom": "Sprawiedliwość",
       "center": "Rydwan",
       "left": "Diabeł",
-      "right": "Siła",
+      "right": "Sprawiedliwość",
       "top": "Cesarzowa"
     },
     "current_point": {
@@ -1799,11 +1799,11 @@
         "value": 16
       },
       "planetary": {
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "sky": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "social": {
@@ -1860,7 +1860,7 @@
       "bottom": {
         "in1": 5,
         "in2": 15,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "bottom_left": {
@@ -1888,7 +1888,7 @@
       "right": {
         "in1": 5,
         "in2": 15,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "top": {
@@ -1906,7 +1906,7 @@
       "top_right": {
         "in1": 9,
         "in2": 16,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       }
     },
@@ -1921,12 +1921,12 @@
           "vertex": "top"
         },
         "30": {
-          "arcana_name": "Sprawiedliwość",
+          "arcana_name": "Siła",
           "arcana_number": 11,
           "vertex": "top_right"
         },
         "40": {
-          "arcana_name": "Siła",
+          "arcana_name": "Sprawiedliwość",
           "arcana_number": 8,
           "vertex": "right"
         },
@@ -1936,7 +1936,7 @@
           "vertex": "bottom_right"
         },
         "60": {
-          "arcana_name": "Siła",
+          "arcana_name": "Sprawiedliwość",
           "arcana_number": 8,
           "vertex": "bottom"
         }
@@ -1945,7 +1945,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2447236.48958333,
     "reference_date": "2026-07-31",

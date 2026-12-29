@@ -17,7 +17,9 @@ _MATRIX_MIN = 1
 _MATRIX_MAX = 22
 
 # Standard Tarot arcana names used by the Matrix of Destiny (1-22).
-# 22 is traditionally the Fool / Głupiec in this system.
+# 22 is traditionally the Fool / Głupiec in this system. 8 is Justice and 11
+# Strength, as the sources of the method have them; the tarot deck of the Decan
+# Card (`decan_constants.py`) is numbered the other way and stays so.
 TAROT_ARCANA: Final[dict[int, str]] = {
     1: "Mag",
     2: "Kapłanka",
@@ -26,10 +28,10 @@ TAROT_ARCANA: Final[dict[int, str]] = {
     5: "Hierofant",
     6: "Kochankowie",
     7: "Rydwan",
-    8: "Siła",
+    8: "Sprawiedliwość",
     9: "Pustelnik",
     10: "Koło Fortuny",
-    11: "Sprawiedliwość",
+    11: "Siła",
     12: "Wisielec",
     13: "Śmierć",
     14: "Umiar",

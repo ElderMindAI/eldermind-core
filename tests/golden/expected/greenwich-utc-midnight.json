@@ -1106,7 +1106,7 @@
         "calendar_year": 2016,
         "label": "6–7",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2016-04-01"
       },
       {
@@ -1160,7 +1160,7 @@
         "calendar_year": 2023,
         "label": "13–14",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2023-10-01"
       },
       {
@@ -1232,7 +1232,7 @@
         "calendar_year": 2033,
         "label": "23–24",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2033-10-01"
       },
       {
@@ -1295,7 +1295,7 @@
         "calendar_year": 2042,
         "label": "32–33",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2042-07-01"
       },
       {
@@ -1385,7 +1385,7 @@
         "calendar_year": 2055,
         "label": "45",
         "level": 1,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2055-01-01"
       },
       {
@@ -1421,7 +1421,7 @@
         "calendar_year": 2060,
         "label": "50",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2060-01-01"
       },
       {
@@ -1430,7 +1430,7 @@
         "calendar_year": 2061,
         "label": "51–52",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2061-04-01"
       },
       {
@@ -1529,7 +1529,7 @@
         "calendar_year": 2075,
         "label": "65",
         "level": 1,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2075-01-01"
       },
       {
@@ -1619,7 +1619,7 @@
         "calendar_year": 2087,
         "label": "77–78",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2087-07-01"
       },
       {
@@ -1804,7 +1804,7 @@
       "bottom_right": {
         "in1": 18,
         "in2": 10,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "center": {
@@ -1863,7 +1863,7 @@
           "vertex": "right"
         },
         "50": {
-          "arcana_name": "Siła",
+          "arcana_name": "Sprawiedliwość",
           "arcana_number": 8,
           "vertex": "bottom_right"
         },
@@ -1877,7 +1877,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2455197.5,
     "reference_date": "2026-07-31",

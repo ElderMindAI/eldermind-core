@@ -1258,7 +1258,7 @@
         "calendar_year": 1981,
         "label": "6–7",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1981-08-10"
       },
       {
@@ -1303,7 +1303,7 @@
         "calendar_year": 1987,
         "label": "12–13",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "1987-11-10"
       },
       {
@@ -1483,7 +1483,7 @@
         "calendar_year": 2012,
         "label": "37–38",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2012-11-10"
       },
       {
@@ -1510,7 +1510,7 @@
         "calendar_year": 2016,
         "label": "41–42",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2016-08-10"
       },
       {
@@ -1600,7 +1600,7 @@
         "calendar_year": 2029,
         "label": "53–54",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2029-02-10"
       },
       {
@@ -1690,7 +1690,7 @@
         "calendar_year": 2041,
         "label": "66–67",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2041-08-10"
       },
       {
@@ -1744,7 +1744,7 @@
         "calendar_year": 2049,
         "label": "73–74",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2049-02-10"
       },
       {
@@ -1848,7 +1848,7 @@
     },
     "core_names": {
       "bottom": "Koło Fortuny",
-      "center": "Sprawiedliwość",
+      "center": "Siła",
       "left": "Koło Fortuny",
       "right": "Głupiec",
       "top": "Hierofant"
@@ -1871,7 +1871,7 @@
         "value": 5
       },
       "female": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "male": {
@@ -1960,7 +1960,7 @@
         "value": 5
       },
       "center": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "left": {
@@ -2029,7 +2029,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2442542.13888889,
     "reference_date": "2026-07-31",

@@ -11,6 +11,7 @@ from datetime import date
 
 import pytest
 
+from eldermind_core.core.decan_constants import MAJOR_ARCANA
 from eldermind_core.services.matrix_destiny import (
     TAROT_ARCANA,
     compute_matrix_of_destiny,
@@ -57,6 +58,14 @@ def test_octagram_inner_points_date_a(chart_a: dict) -> None:
         "bottom_right": (11, 20), "bottom_left": (5, 17),
     }
     assert chart_a["ancestral_center"]["value"] == 11
+
+
+def test_justice_is_eight_and_strength_eleven_unlike_in_the_tarot_deck() -> None:
+    """The sources of the method against the cards of the Decan Card (VIII Strength, XI Justice)."""
+    assert (TAROT_ARCANA[8], TAROT_ARCANA[11]) == ("Sprawiedliwość", "Siła")
+    assert sorted(TAROT_ARCANA) == list(range(1, 23)) and len(set(TAROT_ARCANA.values())) == 22
+    deck = {number: name for number, name, *_ in MAJOR_ARCANA}
+    assert (deck[8], deck[11]) == ("Fortitude", "Justice")
 
 
 #: The author's own calculator (matricaladini.site), three invented dates.

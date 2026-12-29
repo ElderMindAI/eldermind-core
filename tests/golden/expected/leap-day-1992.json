@@ -1051,7 +1051,7 @@
         "calendar_year": 1992,
         "label": "0",
         "level": 0,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1992-02-29"
       },
       {
@@ -1204,7 +1204,7 @@
         "calendar_year": 2013,
         "label": "21–22",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2013-05-29"
       },
       {
@@ -1303,7 +1303,7 @@
         "calendar_year": 2027,
         "label": "35",
         "level": 1,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2027-02-28"
       },
       {
@@ -1321,7 +1321,7 @@
         "calendar_year": 2029,
         "label": "37–38",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2029-08-29"
       },
       {
@@ -1366,7 +1366,7 @@
         "calendar_year": 2035,
         "label": "43–44",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2035-11-29"
       },
       {
@@ -1438,7 +1438,7 @@
         "calendar_year": 2045,
         "label": "53–54",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2045-11-29"
       },
       {
@@ -1564,7 +1564,7 @@
         "calendar_year": 2063,
         "label": "71–72",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2063-05-29"
       },
       {
@@ -1573,7 +1573,7 @@
         "calendar_year": 2064,
         "label": "72–73",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2064-08-29"
       },
       {
@@ -1591,7 +1591,7 @@
         "calendar_year": 2067,
         "label": "75",
         "level": 1,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2067-02-28"
       },
       {
@@ -1687,7 +1687,7 @@
     "core_names": {
       "bottom": "Rydwan",
       "center": "Hierofant",
-      "left": "Sprawiedliwość",
+      "left": "Siła",
       "right": "Świat",
       "top": "Kapłanka"
     },
@@ -1775,7 +1775,7 @@
       "calendar_year": 2027,
       "label": "35",
       "level": 1,
-      "name": "Siła",
+      "name": "Sprawiedliwość",
       "start_date": "2027-02-28"
     },
     "octagram": {
@@ -1804,7 +1804,7 @@
       "left": {
         "in1": 9,
         "in2": 16,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "right": {
@@ -1867,7 +1867,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2448682.45763889,
     "reference_date": "2026-07-31",

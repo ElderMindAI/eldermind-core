@@ -1275,7 +1275,7 @@
         "calendar_year": 2001,
         "label": "6–7",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2001-04-01"
       },
       {
@@ -1329,7 +1329,7 @@
         "calendar_year": 2008,
         "label": "13–14",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2008-10-01"
       },
       {
@@ -1410,7 +1410,7 @@
         "calendar_year": 2020,
         "label": "25",
         "level": 1,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2020-01-01"
       },
       {
@@ -1536,7 +1536,7 @@
         "calendar_year": 2037,
         "label": "42–43",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2037-07-01"
       },
       {
@@ -1653,7 +1653,7 @@
         "calendar_year": 2053,
         "label": "58–59",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2053-10-01"
       },
       {
@@ -1662,7 +1662,7 @@
         "calendar_year": 2055,
         "label": "60",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2055-01-01"
       },
       {
@@ -1716,7 +1716,7 @@
         "calendar_year": 2062,
         "label": "67–68",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2062-07-01"
       },
       {
@@ -1761,7 +1761,7 @@
         "calendar_year": 2068,
         "label": "73–74",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2068-10-01"
       },
       {
@@ -1788,7 +1788,7 @@
         "calendar_year": 2072,
         "label": "77–78",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2072-07-01"
       },
       {
@@ -1864,7 +1864,7 @@
       "top": 1
     },
     "core_names": {
-      "bottom": "Siła",
+      "bottom": "Sprawiedliwość",
       "center": "Wieża",
       "left": "Mag",
       "right": "Kochankowie",
@@ -1900,7 +1900,7 @@
         "value": 16
       },
       "planetary": {
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "sky": {
@@ -1961,7 +1961,7 @@
       "bottom": {
         "in1": 14,
         "in2": 6,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "bottom_left": {
@@ -2037,7 +2037,7 @@
           "vertex": "bottom_right"
         },
         "60": {
-          "arcana_name": "Siła",
+          "arcana_name": "Sprawiedliwość",
           "arcana_number": 8,
           "vertex": "bottom"
         }
@@ -2046,7 +2046,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2449717.91736111,
     "reference_date": "2026-07-31",

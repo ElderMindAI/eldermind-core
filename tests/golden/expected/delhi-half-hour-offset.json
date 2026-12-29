@@ -1352,7 +1352,7 @@
         "calendar_year": 1972,
         "label": "0",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "1972-01-26"
       },
       {
@@ -1406,7 +1406,7 @@
         "calendar_year": 1979,
         "label": "7–8",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "1979-07-26"
       },
       {
@@ -1451,7 +1451,7 @@
         "calendar_year": 1985,
         "label": "13–14",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1985-10-26"
       },
       {
@@ -1478,7 +1478,7 @@
         "calendar_year": 1989,
         "label": "17–18",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1989-07-26"
       },
       {
@@ -1541,7 +1541,7 @@
         "calendar_year": 1998,
         "label": "26–27",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "1998-04-26"
       },
       {
@@ -1712,7 +1712,7 @@
         "calendar_year": 2022,
         "label": "50",
         "level": 0,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2022-01-26"
       },
       {
@@ -1739,7 +1739,7 @@
         "calendar_year": 2025,
         "label": "53–54",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2025-10-26"
       },
       {
@@ -1865,7 +1865,7 @@
         "calendar_year": 2043,
         "label": "71–72",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2043-04-26"
       },
       {
@@ -1874,7 +1874,7 @@
         "calendar_year": 2044,
         "label": "72–73",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2044-07-26"
       },
       {
@@ -1892,7 +1892,7 @@
         "calendar_year": 2047,
         "label": "75",
         "level": 1,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2047-01-26"
       },
       {
@@ -1987,8 +1987,8 @@
     },
     "core_names": {
       "bottom": "Koło Fortuny",
-      "center": "Sprawiedliwość",
-      "left": "Siła",
+      "center": "Siła",
+      "left": "Sprawiedliwość",
       "right": "Słońce",
       "top": "Mag"
     },
@@ -1998,7 +1998,7 @@
       "calendar_year": 2025,
       "label": "53–54",
       "level": 3,
-      "name": "Siła",
+      "name": "Sprawiedliwość",
       "start_date": "2025-10-26"
     },
     "deprecated": {
@@ -2010,7 +2010,7 @@
         "value": 9
       },
       "female": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "male": {
@@ -2026,7 +2026,7 @@
         "value": 10
       },
       "sky": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "social": {
@@ -2095,17 +2095,17 @@
       "bottom_right": {
         "in1": 17,
         "in2": 6,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "center": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "left": {
         "in1": 9,
         "in2": 19,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "right": {
@@ -2154,7 +2154,7 @@
           "vertex": "right"
         },
         "50": {
-          "arcana_name": "Sprawiedliwość",
+          "arcana_name": "Siła",
           "arcana_number": 11,
           "vertex": "bottom_right"
         },
@@ -2168,7 +2168,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2441342.66666667,
     "reference_date": "2026-07-31",

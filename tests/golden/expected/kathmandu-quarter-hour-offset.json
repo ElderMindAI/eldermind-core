@@ -1311,7 +1311,7 @@
         "calendar_year": 2015,
         "label": "13–14",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2015-01-14"
       },
       {
@@ -1338,7 +1338,7 @@
         "calendar_year": 2018,
         "label": "17–18",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2018-10-14"
       },
       {
@@ -1383,7 +1383,7 @@
         "calendar_year": 2025,
         "label": "23–24",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2025-01-14"
       },
       {
@@ -1392,7 +1392,7 @@
         "calendar_year": 2026,
         "label": "25",
         "level": 1,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2026-04-14"
       },
       {
@@ -1401,7 +1401,7 @@
         "calendar_year": 2027,
         "label": "26–27",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2027-07-14"
       },
       {
@@ -1653,7 +1653,7 @@
         "calendar_year": 2062,
         "label": "61–62",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2062-07-14"
       },
       {
@@ -1680,7 +1680,7 @@
         "calendar_year": 2066,
         "label": "65",
         "level": 1,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2066-04-14"
       },
       {
@@ -1716,7 +1716,7 @@
         "calendar_year": 2071,
         "label": "70",
         "level": 0,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2071-04-14"
       },
       {
@@ -1725,7 +1725,7 @@
         "calendar_year": 2072,
         "label": "71–72",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2072-07-14"
       },
       {
@@ -1858,7 +1858,7 @@
       "calendar_year": 2026,
       "label": "25",
       "level": 1,
-      "name": "Sprawiedliwość",
+      "name": "Siła",
       "start_date": "2026-04-14"
     },
     "deprecated": {
@@ -1936,7 +1936,7 @@
       "calendar_year": 2027,
       "label": "26–27",
       "level": 3,
-      "name": "Sprawiedliwość",
+      "name": "Siła",
       "start_date": "2027-07-14"
     },
     "octagram": {
@@ -1949,7 +1949,7 @@
       "bottom_left": {
         "in1": 10,
         "in2": 20,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "bottom_right": {
@@ -2028,7 +2028,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2452013.72638889,
     "reference_date": "2026-07-31",

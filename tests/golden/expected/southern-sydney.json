@@ -1153,7 +1153,7 @@
         "calendar_year": 1978,
         "label": "7–8",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "1978-01-04"
       },
       {
@@ -1171,7 +1171,7 @@
         "calendar_year": 1980,
         "label": "10",
         "level": 0,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1980-07-04"
       },
       {
@@ -1189,7 +1189,7 @@
         "calendar_year": 1983,
         "label": "12–13",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1983-01-04"
       },
       {
@@ -1198,7 +1198,7 @@
         "calendar_year": 1984,
         "label": "13–14",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1984-04-04"
       },
       {
@@ -1333,7 +1333,7 @@
         "calendar_year": 2003,
         "label": "32–33",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2003-01-04"
       },
       {
@@ -1423,7 +1423,7 @@
         "calendar_year": 2015,
         "label": "45",
         "level": 1,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2015-07-04"
       },
       {
@@ -1450,7 +1450,7 @@
         "calendar_year": 2019,
         "label": "48–49",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2019-04-04"
       },
       {
@@ -1486,7 +1486,7 @@
         "calendar_year": 2024,
         "label": "53–54",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2024-04-04"
       },
       {
@@ -1513,7 +1513,7 @@
         "calendar_year": 2028,
         "label": "57–58",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2028-01-04"
       },
       {
@@ -1540,7 +1540,7 @@
         "calendar_year": 2031,
         "label": "61–62",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2031-10-04"
       },
       {
@@ -1576,7 +1576,7 @@
         "calendar_year": 2036,
         "label": "66–67",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2036-10-04"
       },
       {
@@ -1666,7 +1666,7 @@
         "calendar_year": 2049,
         "label": "78–79",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2049-04-04"
       }
     ],
@@ -1734,7 +1734,7 @@
     },
     "core_names": {
       "bottom": "Koło Fortuny",
-      "center": "Sprawiedliwość",
+      "center": "Siła",
       "left": "Cesarz",
       "right": "Gwiazda",
       "top": "Rydwan"
@@ -1765,7 +1765,7 @@
         "value": 20
       },
       "personal": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "planetary": {
@@ -1846,7 +1846,7 @@
         "value": 9
       },
       "center": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "left": {
@@ -1870,7 +1870,7 @@
       "top_left": {
         "in1": 8,
         "in2": 15,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "top_right": {
@@ -1881,7 +1881,7 @@
       }
     },
     "personal_destiny_40": 11,
-    "personal_destiny_40_name": "Sprawiedliwość",
+    "personal_destiny_40_name": "Siła",
     "timeline": {
       "current_age": 56,
       "decades": {
@@ -1915,7 +1915,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2440771.96527778,
     "reference_date": "2026-07-31",

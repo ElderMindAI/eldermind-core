@@ -101,6 +101,11 @@ __version__ = "1.0.0"
 #: the method does. They move for 89.5% of birth dates. The ancestral center
 #: is a new field, `ancestral_center`. Vertices, straight rays, karmic tail,
 #: heart, love and money, destinies, chakras and the age ring are unchanged.
-ENGINE_VERSION = "1.4.2"
+#: 1.4.3 (2026-12-29): Matrix of Destiny — the names of two arcana change
+#: places: 8 is "Sprawiedliwość" (Justice) and 11 "Siła" (Strength), as in the
+#: sources of the method; they were the other way round. No number moves. The
+#: tarot deck of the Decan Card keeps VIII Strength and XI Justice
+#: (`decan_constants.py`): that is the numbering of the cards.
+ENGINE_VERSION = "1.4.3"
 
 __all__ = ["ENGINE_VERSION", "__version__"]

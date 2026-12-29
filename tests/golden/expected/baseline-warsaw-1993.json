@@ -1201,7 +1201,7 @@
         "calendar_year": 1998,
         "label": "5",
         "level": 1,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1998-09-01"
       },
       {
@@ -1255,7 +1255,7 @@
         "calendar_year": 2006,
         "label": "12–13",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2006-03-01"
       },
       {
@@ -1282,7 +1282,7 @@
         "calendar_year": 2009,
         "label": "16–17",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2009-12-01"
       },
       {
@@ -1336,7 +1336,7 @@
         "calendar_year": 2017,
         "label": "23–24",
         "level": 3,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2017-06-01"
       },
       {
@@ -1417,7 +1417,7 @@
         "calendar_year": 2028,
         "label": "35",
         "level": 1,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2028-09-01"
       },
       {
@@ -1426,7 +1426,7 @@
         "calendar_year": 2029,
         "label": "36–37",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2029-12-01"
       },
       {
@@ -1471,7 +1471,7 @@
         "calendar_year": 2036,
         "label": "42–43",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2036-03-01"
       },
       {
@@ -1633,7 +1633,7 @@
         "calendar_year": 2058,
         "label": "65",
         "level": 1,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2058-09-01"
       },
       {
@@ -1723,7 +1723,7 @@
         "calendar_year": 2071,
         "label": "77–78",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "2071-03-01"
       },
       {
@@ -1737,7 +1737,7 @@
       }
     ],
     "ancestral_center": {
-      "name": "Sprawiedliwość",
+      "name": "Siła",
       "value": 11
     },
     "chakras": {
@@ -1843,7 +1843,7 @@
         "value": 14
       },
       "social": {
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "value": 11
       },
       "spiritual": {
@@ -1981,7 +1981,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2449232.02083333,
     "reference_date": "2026-07-31",

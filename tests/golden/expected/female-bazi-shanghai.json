@@ -1210,7 +1210,7 @@
         "calendar_year": 1991,
         "label": "7–8",
         "level": 2,
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "start_date": "1991-04-05"
       },
       {
@@ -1255,7 +1255,7 @@
         "calendar_year": 1997,
         "label": "13–14",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "1997-07-05"
       },
       {
@@ -1390,7 +1390,7 @@
         "calendar_year": 2016,
         "label": "32–33",
         "level": 2,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2016-04-05"
       },
       {
@@ -1723,7 +1723,7 @@
         "calendar_year": 2062,
         "label": "78–79",
         "level": 3,
-        "name": "Sprawiedliwość",
+        "name": "Siła",
         "start_date": "2062-07-05"
       }
     ],
@@ -1810,7 +1810,7 @@
     },
     "destinies": {
       "earth": {
-        "name": "Siła",
+        "name": "Sprawiedliwość",
         "value": 8
       },
       "female": {
@@ -1972,7 +1972,7 @@
     }
   },
   "meta": {
-    "engine_version": "1.4.2",
+    "engine_version": "1.4.3",
     "errors": [],
     "julian_day_ut": 2445612.37847222,
     "reference_date": "2026-07-31",
